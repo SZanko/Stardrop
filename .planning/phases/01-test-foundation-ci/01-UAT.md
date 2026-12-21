@@ -1,14 +1,18 @@
 ---
-status: complete
+status: testing
 phase: 01-test-foundation-ci
-source: [01-VERIFICATION.md]
+source: [01-VERIFICATION.md, 01-VERIFICATION.md (re-verification 2026-12-21)]
 started: 2026-12-21T16:32:00Z
-updated: 2026-12-21T18:55:40.860Z
+updated: 2026-12-21T21:00:00Z
 ---
 
 ## Current Test
 
-[testing complete]
+number: 5
+name: Workflow lockfile is enforced at run time
+expected: |
+  Push the branch (with 8614dc6 "Lock workflows") and open a run of build.yml or package-and-release.yml. In the job setup log, each "Download action repository" line resolves to the commit recorded in .github/workflows/actions.lock (e.g. actions/checkout@v7.0.1 -> 3d3c42e5aac5ba805825da76410c181273ba90b1), and the repository's Actions settings show lockfile enforcement on, so tag and branch refs cannot float.
+awaiting: user response
 
 ## Tests
 
@@ -29,12 +33,16 @@ note: "Passed on user's word. At recording time no package-and-release.yml run w
 expected: Inside nix develop, with the hook enabled, staging a .cs change with a failing Unit test makes git commit fail with "unit tests failed; commit blocked". A docs-only commit succeeds without running dotnet. Outside nix develop (SDK 10 only), the hook rejects the commit with the "enter the dev shell" message.
 result: pass
 
+### 5. Workflow lockfile is enforced at run time
+expected: Push the branch (with 8614dc6 "Lock workflows") and open a run of build.yml or package-and-release.yml. In the job setup log, each "Download action repository" line resolves to the commit recorded in .github/workflows/actions.lock (e.g. actions/checkout@v7.0.1 -> 3d3c42e5aac5ba805825da76410c181273ba90b1), and the repository's Actions settings show lockfile enforcement on, so tag and branch refs cannot float.
+result: [pending]
+
 ## Summary
 
-total: 4
+total: 5
 passed: 4
 issues: 0
-pending: 0
+pending: 1
 skipped: 0
 blocked: 0
 

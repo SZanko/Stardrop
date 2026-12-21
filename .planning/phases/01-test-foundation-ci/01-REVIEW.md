@@ -2,121 +2,137 @@
 phase: 01-test-foundation-ci
 reviewed: 2026-12-21T00:00:00Z
 depth: standard
-files_reviewed: 26
+files_reviewed: 8
 files_reviewed_list:
-  - .config/dotnet-tools.json
-  - .envrc
-  - .gitattributes
   - .githooks/pre-commit
   - .githooks/tests/pre-commit.test.sh
-  - .github/scripts/coverage-summary.sh
+  - .github/workflows/actions.lock
   - .github/workflows/build.yml
   - .github/workflows/nexus-mods-upload.yml
   - .github/workflows/package-and-release.yml
   - .github/workflows/package.yml
   - .github/workflows/validate-issue-logs.yml
-  - .gitignore
-  - CONTRIBUTING.md
-  - Directory.Build.props
-  - Stardrop.Tests/EnumParserTests.cs
-  - Stardrop.Tests/Infrastructure/PathGuard.cs
-  - Stardrop.Tests/Infrastructure/TempDirectory.cs
-  - Stardrop.Tests/Infrastructure/Traits.cs
-  - Stardrop.Tests/Infrastructure/UnsafePathException.cs
-  - Stardrop.Tests/MetaTests.cs
-  - Stardrop.Tests/PathGuardTests.cs
-  - Stardrop.Tests/Stardrop.Tests.csproj
-  - Stardrop.Tests/TempDirectoryTests.cs
-  - Stardrop/Stardrop.csproj
-  - Stardrop/Stardrop.sln
-  - flake.nix
-  - global.json
 findings:
   critical: 0
-  warning: 3
-  info: 6
-  total: 9
+  warning: 2
+  info: 8
+  total: 10
 status: issues_found
 ---
 
-# Phase 1: Code Review Report
+# Phase 1: Code Review Report (incremental re-review since 7ede783)
 
 **Reviewed:** 2026-12-21
 **Depth:** standard
-**Files Reviewed:** 26 (flake.lock omitted as generated)
+**Files Reviewed:** 8
 **Status:** issues_found
 
 ## Summary
 
-I reviewed the test project (xUnit v2, coverlet.msbuild), its path-safety infrastructure, the pre-commit hook and its stub-based test script, the coverage summary script, the CI workflow changes and the build and dev-shell plumbing (`global.json`, `Directory.Build.props`, `flake.nix`, `.sln`).
+This is an incremental re-review. The previous report covered the phase up to `7ede783`. Here I re-read the eight listed files in full, in the context of the changes made since:
+- `76708e7`: the pre-commit hook now runs the tests when a staged rename moves a `.cs` file away.
+- `a9bd9c7`: the tag and prerelease inputs reach the `run` scripts as environment variables.
+- `8614dc6`: inline SHA pins were replaced by tag or branch refs plus `.github/workflows/actions.lock`.
 
-I found no blocker. The test infrastructure is careful: the sibling-prefix check, the symlink walk, the sentinel-guarded delete and the retry on dispose all behave correctly when traced. The workflow SHA pins and the new `pattern: release-artifacts-*` filter on `download-artifact` are correct, and the pattern is needed. Without it, `build.yml` would now upload a `test-results` artifact that `merge-multiple` would pull into the release set. I could not check the pinned action SHAs because the sandbox blocks network access.
+**Resolved since the last report:**
+- **WR-01 (rename hole in the hook).** Fixed. The hook now uses `--no-renames` with `--diff-filter=ACDMT`. The new `cs_renamed_away_failing` case covers it. I ran `sh .githooks/tests/pre-commit.test.sh` and all 16 cases pass.
+- **WR-02 (Nexus upload `TAG=${{ ... }}` injection).** Fixed. All four jobs now read `TAG="${CLEANED_VERSION}"` from the environment.
+- **WR-03 (inline expressions in `package-and-release.yml`).** Fixed. The release body uses `${TAG}` and the timestamp refresh uses `IS_PRERELEASE` from `env:`.
 
-The three warnings are:
-- A real hole in the pre-commit hook's file filter.
-- Two shell-injection sinks in the release and Nexus workflows. They sit on lines that were not changed in this phase, but both files were touched here and are in scope.
+**Lockfile coverage check (no gap found).** I counted every `uses:` reference in `.github/workflows/*.yml` against `actions.lock`:
 
-No `dotnet` commands were run, because of the SDK pin in this sandbox. Everything about build and test behaviour comes from reading the code.
+| Action | References | Matches lock |
+|---|---|---|
+| `actions/checkout` | 13 | yes |
+| `actions/download-artifact` | 5 | yes |
+| `actions/github-script` | 1 | yes |
+| `actions/setup-dotnet` | 8 | yes |
+| `actions/upload-artifact` | 7 | yes |
+| `softprops/action-gh-release` | 1 | yes |
+| `Nexus-Mods/upload-action@main` | 4 | yes |
+
+All third-party actions appear in the lock, and every workflow file has an entry. The four workflows that only call local reusable workflows are listed with `[]`.
+
+The lock does not do anything on its own. Whether it is enforced depends on the repository's Actions setting, which I could not see from the checkout. Confirm that enforcement is switched on.
+
+Findings that applied only to files no longer in this re-review's scope (WR old IN-01, IN-03, IN-04, IN-06) are not repeated here. They still stand in the earlier report's text if they are not otherwise resolved.
 
 ## Warnings
 
-### WR-01: Pre-commit hook skips the tests when a source file is renamed away from a code extension
+### WR-01: `workflow_dispatch` on `nexus-mods-upload.yml` cannot work
 
-**File:** `.githooks/pre-commit:19`
-**Issue:** The hook lists staged files with `git diff --cached --name-only -z --diff-filter=ACDMRT`. With rename detection on (the default), a staged rename reports only the new path. I reproduced this in a scratch repo. After `git mv A.cs A.txt`, the command prints only `A.txt`, so the `\.(cs|csproj|sln|props|axaml)$` match fails and the hook exits 0. Code was removed from the build but no tests ran. The header comment and `CONTRIBUTING.md` say deletions count, and the `cs_deleted_failing` test covers only a plain `git rm`, not a rename. The same hole exists when a `.csproj` or `.axaml` file is renamed to another extension.
-**Fix:**
+**File:** `.github/workflows/nexus-mods-upload.yml:13-17`, `:34-37`
+**Issue:** The workflow offers a standalone `workflow_dispatch` trigger. Each job then calls `actions/download-artifact` with `pattern: release-artifacts-*` and no `run-id` or `github-token`. Without those, the action only sees artifacts from the current run. A manually dispatched run produces none, so no zip is found and the upload step fails on the missing file. Only the `workflow_call` path, where the caller's run already holds the artifacts, works. This predates the phase, but the file was edited here and the trigger looks usable when it is not.
+**Fix:** Either drop the `workflow_dispatch` trigger, or add a `run-id` input and pass `run-id: ${{ inputs.run-id }}` and `github-token: ${{ github.token }}` to `download-artifact` (with `actions: read` permission).
+
+### WR-02: Rolling-release refresh is not atomic and can leave the release hidden
+
+**File:** `.github/workflows/package-and-release.yml:128-129`
+**Issue:** The "Refresh rolling release timestamp" step runs `gh release edit --draft=true` and then `--draft=false` as two separate calls. If the second call fails (rate limit, network error), the nightly release is left as a draft. It disappears from the public releases page, and its download links, which the release body advertises, return 404, until someone fixes it by hand. The second call also does not pass `--latest=false` explicitly. This is harmless today because only the nightly path uses it, with `is-prerelease: 'true'`, but it is fragile if a non-prerelease rolling tag is ever introduced.
+**Fix:** Make the republish step the one that always runs, and retry it, for example:
 ```sh
-if ! git diff --cached --name-only --no-renames -z --diff-filter=ACDMRT | tr '\0' '\n' | grep -E -q '\.(cs|csproj|sln|props|axaml)$'; then
+gh release edit "${TAG}" --repo "${GITHUB_REPOSITORY}" --draft=true
+for attempt in 1 2 3; do
+  gh release edit "${TAG}" --repo "${GITHUB_REPOSITORY}" --draft=false --prerelease="${IS_PRERELEASE}" && exit 0
+  sleep 5
+done
+exit 1
 ```
-With `--no-renames` the output includes both `A.cs` (deleted) and `A.txt` (added). Add a `cs_renamed_away_failing` case to `pre-commit.test.sh` (stage `git mv src/Old.cs src/Old.txt` with `STUB_DOTNET_EXIT=1` and expect the commit to be blocked).
-
-### WR-02: Script injection through `inputs.tag` in the Nexus upload workflow (unquoted, inlined into `run`)
-
-**File:** `.github/workflows/nexus-mods-upload.yml:31`, `:58`, `:85`, `:112`
-**Issue:** Each "Clean version" step does `TAG=${{ env.CLEANED_VERSION }}`. GitHub expands `${{ }}` before the shell parses the script, so the tag text becomes shell source. The value comes from `inputs.tag`, which is a free-text `workflow_dispatch` input or the caller's `github.ref_name`. Git ref names may legally contain `;`, `$`, `(`, `)`, `&`, `|` and `"`. A tag such as `v1;cmd` or `v1$(cmd)` runs `cmd` in a job that later receives `secrets.NEXUS_API_KEY`. The assignment is also unquoted, so a tag with `${IFS}` splits. Exploiting this needs write access to dispatch the workflow or push a tag, so the severity is limited. It is still the exact pattern GitHub's hardening guide warns about, and the file is touched by this phase.
-**Fix:** Read the value from the environment (already set at workflow level) instead of inlining it:
-```yaml
-- name: Clean version
-  run: |
-    TAG="${CLEANED_VERSION}"
-    echo "CLEANED_VERSION=${TAG#v}" >> "$GITHUB_ENV"
-```
-Do this in all four jobs.
-
-### WR-03: Same inline-expression injection in `package-and-release.yml`
-
-**File:** `.github/workflows/package-and-release.yml:93` and `:127-128`
-**Issue:**
-- Line 93 (`Compose default release body`) writes `${{ env.TAG }}` directly into a shell `echo "..."`. A tag containing `"` or `$(...)` breaks out of the string. `env.TAG` is `inputs.tag` or `github.ref_name`.
-- Lines 127-128 (`Refresh rolling release timestamp`) inline `${{ inputs.is-prerelease }}`. That input is an unconstrained `string` on the `workflow_call` path, so a caller can pass arbitrary text. The job has `contents: write` and a `GH_TOKEN`.
-- The neighbouring `Retarget rolling tag` step already does this correctly with `"${TAG}"`.
-**Fix:** Use shell variables for both:
-```yaml
-echo "![Downloads](https://img.shields.io/github/downloads/Floogen/Stardrop/${TAG}/Stardrop-linux-x64.zip?label=Linux+Downloads) ..."
-```
-For the prerelease flag, pass it through `env: IS_PRERELEASE: ${{ inputs.is-prerelease }}` and use `--prerelease="${IS_PRERELEASE}"`. Alternatively declare `is-prerelease` as `type: boolean` on the `workflow_call` path.
 
 ## Info
 
-### IN-01: `CONTRIBUTING.md` is stale about the tool manifest
+### IN-01: The hook's own test script is still not run in CI
+
+**File:** `.github/workflows/build.yml:28-52`
+**Issue:** Carried forward from the earlier report. `.githooks/tests/pre-commit.test.sh` needs only `git` and `sh`, and it takes seconds. Nothing runs it, so it will drift. The earlier rename bug was exactly the sort of problem it catches, and it only got fixed through a manual run.
+**Fix:** Add a step to the `test` job:
+```yaml
+    - name: Hook tests
+      run: sh .githooks/tests/pre-commit.test.sh
+```
+
+### IN-02: The hook's file filter misses other build-affecting files
+
+**File:** `.githooks/pre-commit:20`
+**Issue:** The filter matches only `.cs`, `.csproj`, `.sln`, `.props` and `.axaml`. Changes to `global.json`, `.config/dotnet-tools.json`, `*.targets`, `*.xaml` themes, `*.resx` and the `i18n/*.json` content can also change the build or the test outcome, yet they skip the hook. This is not a bug, because CI is the real gate, but `CONTRIBUTING.md` and the header comment suggest broader coverage than there is.
+**Fix:** Extend the pattern, for example `\.(cs|csproj|sln|props|targets|axaml|xaml|resx)$|(^|/)global\.json$`. Alternatively state the exact list in the header comment so it is clear this is intentional.
+
+### IN-03: `GITHUB_ENV` write in the Nexus workflow accepts a multi-line tag
+
+**File:** `.github/workflows/nexus-mods-upload.yml:31-32` (repeated at `:58-59`, `:85-86`, `:112-113`)
+**Issue:** `echo "CLEANED_VERSION=${TAG#v}" >> $GITHUB_ENV` is unquoted on the redirect target. More importantly, a `tag` containing a newline (possible when `workflow_dispatch` is driven through the API) writes extra `NAME=value` lines into `GITHUB_ENV`. Those apply to the later steps, including the one that receives `secrets.NEXUS_API_KEY`. Dispatching needs write access, so the practical impact is small, but the pattern is the one GitHub's hardening guide calls out. The same step is also copy-pasted four times.
+**Fix:** Reject anything that is not a plain version, and quote the target:
+```yaml
+run: |
+  TAG="${CLEANED_VERSION}"
+  case "${TAG}" in *[!A-Za-z0-9._+-]*) echo "Invalid tag" >&2; exit 1;; esac
+  echo "CLEANED_VERSION=${TAG#v}" >> "$GITHUB_ENV"
+```
+
+### IN-04: `validate-issue-logs.yml` has no concurrency guard and the log pattern is loose
+
+**File:** `.github/workflows/validate-issue-logs.yml:10`, `:26`
+**Issue:** Carried forward unchanged. The `opened` and `edited` events can fire close together, and nothing serializes the runs. Both can see no nag comment and post a duplicate. The pattern `pastebin\.com\/(?:raw\/)?[A-Za-z0-9]{6,}` also accepts site pages such as `pastebin.com/archive` or `pastebin.com/signup` as a valid log, which clears the `needs log` label.
+**Fix:** Add `concurrency: { group: validate-issue-logs-${{ github.event.issue.number }}, cancel-in-progress: false }`. Tighten the ID to the 8-character form `[A-Za-z0-9]{8}\b`, or exclude the reserved page names.
+
+
+## Carried Forward (files unchanged since 7ede783, not re-reviewed)
+
+These findings from the previous report concern files outside this re-review's scope. They are still open and keep new IDs here.
+
+### IN-05: `CONTRIBUTING.md` is stale about the tool manifest
 
 **File:** `CONTRIBUTING.md:61`
 **Issue:** The text says "the local tool manifest is added by the CI plan", but `.config/dotnet-tools.json` is already committed in this phase and `coverage-summary.sh` uses it.
 **Fix:** Drop the parenthetical, for example "Optional local summary (uses the committed `.config/dotnet-tools.json`):".
 
-### IN-02: The hook's own test script is not run in CI
-
-**File:** `.githooks/tests/pre-commit.test.sh`, `.github/workflows/build.yml`
-**Issue:** The 13-case hook test is only run by hand, so it will drift, and WR-01 shows it already misses cases. It needs no .NET and takes seconds.
-**Fix:** Add `- name: Hook tests` with `run: sh .githooks/tests/pre-commit.test.sh` to the `test` job in `build.yml`.
-
-### IN-03: Symlink tests report green when they do nothing on Windows
+### IN-06: Symlink tests report green when they do nothing on Windows
 
 **File:** `Stardrop.Tests/PathGuardTests.cs:81-85`, `:96-100`; `Stardrop.Tests/TempDirectoryTests.cs:83-87`
 **Issue:** `if (OperatingSystem.IsWindows()) { return; }` makes the test pass without asserting anything. That inflates the pass count and hides the missing coverage.
 **Fix:** Linux CI is the target, so this is cosmetic. If it matters, gate the tests with a custom `SkippableFact`-style attribute, or accept the early return and keep the comment.
 
-### IN-04: `PathGuard` and `TempDirectory` only partly follow "fail closed with UnsafePathException"
+### IN-07: `PathGuard` and `TempDirectory` only partly follow "fail closed with UnsafePathException"
 
 **File:** `Stardrop.Tests/Infrastructure/PathGuard.cs:74`; `Stardrop.Tests/Infrastructure/TempDirectory.cs:16-20`
 **Issue:**
@@ -127,19 +143,17 @@ For the prerelease flag, pass it through `env: IS_PRERELEASE: ${{ inputs.is-prer
 None of these is reachable from the current tests.
 **Fix:** Catch `UnauthorizedAccessException` alongside `IOException` in `EnsureLinkStaysInside`. In the `TempDirectory` constructor, wrap the sentinel write in `try/catch` and delete `Root` on failure. In `Dispose`, consider swallowing the final failure and writing a warning instead of throwing.
 
-### IN-05: `validate-issue-logs.yml` has no concurrency guard and the log regex is loose
-
-**File:** `.github/workflows/validate-issue-logs.yml:26`
-**Issue:**
-- The `opened` and `edited` events can fire close together, and nothing serializes them, so two runs can both see no nag comment and post duplicates.
-- `[A-Za-z0-9]{6,}` after `pastebin.com/` also accepts site pages such as `pastebin.com/archive` or `pastebin.com/signup` as a "log".
-**Fix:** Add `concurrency: { group: validate-issue-logs-${{ github.event.issue.number }}, cancel-in-progress: false }`. Optionally exclude the reserved path names, or require a pastebin ID length of exactly 8.
-
-### IN-06: Nix dev shell depends on `pkgs.dotnet-sdk_8` surviving in nixos-26.11 (unverified)
+### IN-08: Nix dev shell depends on `pkgs.dotnet-sdk_8` surviving in nixos-26.11 (unverified)
 
 **File:** `flake.nix:15-16`
 **Issue:** .NET 8 reached end of support on 2026-11-10, and nixpkgs sometimes marks or removes end-of-life SDKs on new release branches. I could not evaluate the flake offline. The commit log says the lock was verified, so this is a forward-looking risk rather than a defect. `build.yml` also uses `dotnet-version: 8.0.x`, which stays installable.
 **Fix:** If `nix develop` starts failing on an insecure or removed package, either allow the EOL package explicitly or follow the project's .NET upgrade plan and update `global.json` and the flake together.
+
+---
+
+_Reviewed: 2026-12-21_
+_Reviewer: Claude (gsd-code-reviewer)_
+_Depth: standard_
 
 ---
 

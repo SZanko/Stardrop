@@ -33,18 +33,18 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. A contributor enables the hook with the one command documented in CONTRIBUTING.md. After that, a commit with staged `.cs`/`.csproj` changes and a failing test is rejected, while a docs-only or `.planning/`-only commit goes through without running tests.
   4. Every PR, and every push to `development` or `stable`, runs a test job from `build.yml`. A deliberately failing test stops `package-and-release.yml`, version and nightly builds from packaging or releasing. Every build or publish command names an explicit project file, and every added or touched action is pinned to a commit SHA.
   5. Every CI run, including failed ones, uploads the TRX artifact. Every run whose tests pass also uploads the Cobertura artifact and shows a ReportGenerator coverage summary in the job summary; a run with failing tests states in the job summary that no coverage was produced. The summary is computed over the committed scope: Services, Utilities, Models and ViewModels, excluding Views, `App`, `Program`, `*.axaml.cs` and generated code. Coverage below 60% does not yet fail the build.
-**Plans**: 5 plans
+**Plans**: 5/5 plans executed
 Plans:
 **Wave 1**
-- [ ] 01-01-PLAN.md — Tracer: xUnit 2.9.3 test project in Stardrop.sln runs EnumParserTests via InternalsVisibleTo (Category=Unit); global.json SDK 8 pin + Directory.Build.props
+- [x] 01-01-PLAN.md — Tracer: xUnit 2.9.3 test project in Stardrop.sln runs EnumParserTests via InternalsVisibleTo (Category=Unit); global.json SDK 8 pin + Directory.Build.props
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 01-02-PLAN.md — TempDirectory/PathGuard harness with destructive-path guard, trait MetaTests, coverage-scope and git-ignore proof
-- [ ] 01-03-PLAN.md — POSIX pre-commit hook (Category=Unit) with throwaway-repo test script, CONTRIBUTING.md, Nix flake devShell
-- [ ] 01-04-PLAN.md — CI: build.yml test job gating build, report-only coverage summary, explicit project paths, SHA pins in all workflows
+- [x] 01-02-PLAN.md — TempDirectory/PathGuard harness with destructive-path guard, trait MetaTests, coverage-scope and git-ignore proof
+- [x] 01-03-PLAN.md — POSIX pre-commit hook (Category=Unit) with throwaway-repo test script, CONTRIBUTING.md, Nix flake devShell
+- [x] 01-04-PLAN.md — CI: build.yml test job gating build, report-only coverage summary, explicit project paths, SHA pins in all workflows
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 01-05-PLAN.md — Decision on Cobertura-on-failure wording, TINF-02/SC1 (D-03) and CI-05/SC5 rewording, flake.lock + SDK 8 devShell proof
+- [x] 01-05-PLAN.md — Decision on Cobertura-on-failure wording, TINF-02/SC1 (D-03) and CI-05/SC5 rewording, flake.lock + SDK 8 devShell proof
 
 ### Phase 2: Behaviour Characterization
 **Goal**: Tests pin the current behaviour of the pure utilities, the translation files and every persisted JSON format. Later refactors then have a safety net that shows any change in behaviour.
@@ -133,7 +133,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Test Foundation & CI | 0/TBD | Not started | - |
+| 1. Test Foundation & CI | 5/5 | In Progress | - |
 | 2. Behaviour Characterization | 0/TBD | Not started | - |
 | 3. Testability Seams | 0/TBD | Not started | - |
 | 4. Collections Extraction | 0/TBD | Not started | - |

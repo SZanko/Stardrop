@@ -12,7 +12,11 @@
     in {
       devShells = forAll (pkgs: {
         default = pkgs.mkShell {
-          packages = [ pkgs.dotnet-sdk_8 ];
+          packages = with pkgs; [ 
+            dotnet-sdk_8 
+            act
+            gh
+          ];
           DOTNET_ROOT = "${pkgs.dotnet-sdk_8}/share/dotnet";
           DOTNET_NOLOGO = "1";
           DOTNET_CLI_TELEMETRY_OPTOUT = "1";

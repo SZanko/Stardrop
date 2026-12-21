@@ -337,3 +337,4 @@ ASALocalRun/
 .direnv/
 coverage.cobertura.xml
 coveragereport/
+out/

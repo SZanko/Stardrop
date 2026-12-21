@@ -333,3 +333,7 @@ ASALocalRun/
 # Local History for Visual Studio
 .localhistory/
 
+# Stardrop: dev shell and test/coverage output
+.direnv/
+coverage.cobertura.xml
+coveragereport/

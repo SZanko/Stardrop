@@ -114,12 +114,67 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
+| TINF-01 | Phase 1 | Pending |
+| TINF-02 | Phase 1 | Pending |
+| TINF-03 | Phase 1 | Pending |
+| TINF-04 | Phase 1 | Pending |
+| TINF-05 | Phase 2 | Pending |
+| TINF-06 | Phase 1 | Pending |
+| TINF-07 | Phase 1 | Pending |
+| TINF-08 | Phase 1 | Pending |
+| CI-01 | Phase 1 | Pending |
+| CI-02 | Phase 1 | Pending |
+| CI-03 | Phase 8 | Pending |
+| CI-04 | Phase 1 | Pending |
+| CI-05 | Phase 1 | Pending |
+| CI-06 | Phase 1 | Pending |
+| HOOK-01 | Phase 1 | Pending |
+| HOOK-02 | Phase 1 | Pending |
+| HOOK-03 | Phase 1 | Pending |
+| SEAM-01 | Phase 3 | Pending |
+| SEAM-02 | Phase 3 | Pending |
+| SEAM-03 | Phase 3 | Pending |
+| SEAM-04 | Phase 3 | Pending |
+| SEAM-05 | Phase 3 | Pending |
+| SEAM-06 | Phase 3 | Pending |
+| SEAM-07 | Phase 3 | Pending |
+| SEAM-08 | Phase 8 | Pending |
+| EXTR-01 | Phase 8 | Pending |
+| EXTR-02 | Phase 5 | Pending |
+| EXTR-03 | Phase 6 | Pending |
+| EXTR-04 | Phase 7 | Pending |
+| EXTR-05 | Phase 6 | Pending |
+| EXTR-06 | Phase 8 | Pending |
+| EXTR-07 | Phase 6 | Pending |
+| EXTR-08 | Phase 4 | Pending |
+| TEST-01 | Phase 2 | Pending |
+| TEST-02 | Phase 2 | Pending |
+| TEST-03 | Phase 2 | Pending |
+| TEST-04 | Phase 4 | Pending |
+| TEST-05 | Phase 6 | Pending |
+| TEST-06 | Phase 5 | Pending |
+| TEST-07 | Phase 7 | Pending |
+| NULL-01 | Phase 6 | Pending |
+| NULL-02 | Phase 5 | Pending |
+| NULL-03 | Phase 6 | Pending |
+| NULL-04 | Phase 8 | Pending |
+| HARD-01 | Phase 1 | Pending |
+| HARD-02 | Phase 8 | Pending |
+| HARD-03 | Phase 8 | Pending |
+| HARD-04 | Phase 3 | Pending |
+| HARD-05 | Phase 1 | Pending |
+| FIX-01 | Phase 5 | Pending |
 
 **Coverage:**
 - v1 requirements: 50 total
-- Mapped to phases: 0
-- Unmapped: 50 ⚠️
+- Mapped to phases: 50
+- Unmapped: 0 ✓
+
+**Cross-cutting requirements:** each one has a single owning phase, but its rule applies from the start:
+- EXTR-08 (pin → extract → fix): owned by Phase 4, applied in Phases 4–8.
+- FIX-01 (bug-fix commits with flipping tests): owned by Phase 5. The first fixes land in Phases 2–3 and the async-void fixes in Phase 6.
+- HARD-02 / NULL-04 (nullable ratchet): owned by Phase 8, ratcheted folder by folder as each area is cleaned.
 
 ---
 *Requirements defined: 2026-12-21*
-*Last updated: 2026-12-21 after initial definition*
+*Last updated: 2026-12-21 after roadmap creation (traceability mapped)*

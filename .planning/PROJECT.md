@@ -34,8 +34,9 @@ Any developer can open the solution in Rider, run a real unit-test suite against
 - [ ] Unit tests for Nexus/SMAPI/GitHub clients against mocked HTTP responses
 - [ ] Null minimized: nullable-reference warnings fixed; models use non-null defaults (empty strings/collections), Try-pattern or result types instead of returning null, and `?` only where absence is a genuine domain state
 - [ ] Bugs surfaced by tests fixed as they're found (e.g. `async void` view-model methods, silently swallowed exceptions, per-call `HttpClient`)
-- [ ] GitHub Actions test stage running on every PR and on pushes to `development`/`main`; build/package jobs depend on it passing
+- [ ] GitHub Actions test stage running on every PR and on pushes to `development`/`stable`; build/package jobs depend on it passing
 - [ ] Coverlet coverage collected in CI with a hard gate: build fails below 60% line coverage on the tested code
+- [ ] Version-controlled git pre-commit hook runs the unit tests and blocks the commit on failure; skips when no C#/project files are staged (e.g. docs-only commits); one-step setup documented for contributors
 
 ### Out of Scope
 
@@ -75,6 +76,7 @@ Any developer can open the solution in Rider, run a real unit-test suite against
 | Fix bugs as tests uncover them | User preference over strict pure-refactor | — Pending |
 | Minimize null: non-null defaults, Try/result patterns | User wants null as the exception, not the norm | — Pending |
 | CI runs on PRs + pushes, coverage gate 60% | Block regressions early with a realistic threshold | — Pending |
+| Pre-commit hook runs unit tests | Catch failures before they reach CI; skip for non-code commits to keep docs commits fast | — Pending |
 
 ## Evolution
 

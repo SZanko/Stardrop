@@ -1,18 +1,14 @@
 ---
-status: testing
+status: complete
 phase: 01-test-foundation-ci
 source: [01-VERIFICATION.md, 01-VERIFICATION.md (re-verification 2026-12-21)]
 started: 2026-12-21T16:32:00Z
-updated: 2026-12-21T21:00:00Z
+updated: 2026-12-21T23:43:17.803Z
 ---
 
 ## Current Test
 
-number: 5
-name: Workflow lockfile is enforced at run time
-expected: |
-  Push the branch (with 8614dc6 "Lock workflows") and open a run of build.yml or package-and-release.yml. In the job setup log, each "Download action repository" line resolves to the commit recorded in .github/workflows/actions.lock (e.g. actions/checkout@v7.0.1 -> 3d3c42e5aac5ba805825da76410c181273ba90b1), and the repository's Actions settings show lockfile enforcement on, so tag and branch refs cannot float.
-awaiting: user response
+[testing complete]
 
 ## Tests
 
@@ -35,14 +31,14 @@ result: pass
 
 ### 5. Workflow lockfile is enforced at run time
 expected: Push the branch (with 8614dc6 "Lock workflows") and open a run of build.yml or package-and-release.yml. In the job setup log, each "Download action repository" line resolves to the commit recorded in .github/workflows/actions.lock (e.g. actions/checkout@v7.0.1 -> 3d3c42e5aac5ba805825da76410c181273ba90b1), and the repository's Actions settings show lockfile enforcement on, so tag and branch refs cannot float.
-result: [pending]
+result: pass
 
 ## Summary
 
 total: 5
-passed: 4
+passed: 5
 issues: 0
-pending: 1
+pending: 0
 skipped: 0
 blocked: 0
 

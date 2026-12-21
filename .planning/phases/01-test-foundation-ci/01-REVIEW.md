@@ -1,61 +1,45 @@
 ---
 phase: 01-test-foundation-ci
-reviewed: 2026-12-21T00:00:00Z
+reviewed: 2026-12-22T00:00:00Z
 depth: standard
-files_reviewed: 8
+files_reviewed: 4
 files_reviewed_list:
-  - .githooks/pre-commit
-  - .githooks/tests/pre-commit.test.sh
-  - .github/workflows/actions.lock
-  - .github/workflows/build.yml
-  - .github/workflows/nexus-mods-upload.yml
-  - .github/workflows/package-and-release.yml
-  - .github/workflows/package.yml
-  - .github/workflows/validate-issue-logs.yml
+  - .claude/settings.json
+  - .gitignore
+  - Stardrop/ViewModels/FlexibleOptionWindowViewModel.cs
+  - flake.nix
 findings:
   critical: 0
-  warning: 2
-  info: 8
-  total: 10
+  warning: 3
+  info: 11
+  total: 14
 status: issues_found
 ---
 
-# Phase 1: Code Review Report (incremental re-review since 7ede783)
+# Phase 1: Code Review Report (incremental re-review since 5fc536a)
 
-**Reviewed:** 2026-12-21
+**Reviewed:** 2026-12-22
 **Depth:** standard
-**Files Reviewed:** 8
+**Files Reviewed:** 4
 **Status:** issues_found
 
 ## Summary
 
-This is an incremental re-review. The previous report covered the phase up to `7ede783`. Here I re-read the eight listed files in full, in the context of the changes made since:
-- `76708e7`: the pre-commit hook now runs the tests when a staged rename moves a `.cs` file away.
-- `a9bd9c7`: the tag and prerelease inputs reach the `run` scripts as environment variables.
-- `8614dc6`: inline SHA pins were replaced by tag or branch refs plus `.github/workflows/actions.lock`.
+This is an incremental re-review. Only four files changed between `5fc536a` and `8d89cea`, and I re-read all four in full (`git diff 5fc536a 8d89cea`):
+- `.claude/settings.json` (new): adds `sandbox.excludedCommands: ["git commit *"]`.
+- `.gitignore`: adds `out/`.
+- `Stardrop/ViewModels/FlexibleOptionWindowViewModel.cs`: the four text properties become `string?` and `WindowWidth` becomes `double?`.
+- `flake.nix`: the dev shell now also provides `act` and `gh`.
 
-**Resolved since the last report:**
-- **WR-01 (rename hole in the hook).** Fixed. The hook now uses `--no-renames` with `--diff-filter=ACDMT`. The new `cs_renamed_away_failing` case covers it. I ran `sh .githooks/tests/pre-commit.test.sh` and all 16 cases pass.
-- **WR-02 (Nexus upload `TAG=${{ ... }}` injection).** Fixed. All four jobs now read `TAG="${CLEANED_VERSION}"` from the environment.
-- **WR-03 (inline expressions in `package-and-release.yml`).** Fixed. The release body uses `${TAG}` and the timestamp refresh uses `IS_PRERELEASE` from `env:`.
+The prior report's 10 open findings (WR-01, WR-02, IN-01 to IN-08) concern files outside this scope. They are carried forward below unchanged, apart from IN-08's line reference, which moved because of the `flake.nix` edit (noted in that entry). `.planning/config.json` also changed in the range, but it is a planning artifact and out of scope.
 
-**Lockfile coverage check (no gap found).** I counted every `uses:` reference in `.github/workflows/*.yml` against `actions.lock`:
+**FlexibleOptionWindowViewModel call-site check.** I grepped the `.cs` and `.axaml` sources for every changed property.
+- `Stardrop/Views/FlexibleOptionWindow.axaml.cs:29-49` only assigns `string` values and `windowWidth.Value`, so the setters take the wider types with no new warning.
+- `Stardrop/Views/FlexibleOptionWindow.axaml.cs:64,68,72` passes the `string?` properties to `object.Equals(object?)`. That accepts null, so there is no new warning there either. `button.Content.Equals(...)` was already a possible null dereference on `Content` before this change, and the change does not touch it.
+- The XAML bindings (`FlexibleOptionWindow.axaml:12,43,47-49`) are one-way reads. `Text` and `Content` take null without trouble, so the three text annotations are a correct fix. The old non-nullable declarations with no initializer raised CS8618 on each field.
+- `WindowWidth` is the exception, see IN-09.
 
-| Action | References | Matches lock |
-|---|---|---|
-| `actions/checkout` | 13 | yes |
-| `actions/download-artifact` | 5 | yes |
-| `actions/github-script` | 1 | yes |
-| `actions/setup-dotnet` | 8 | yes |
-| `actions/upload-artifact` | 7 | yes |
-| `softprops/action-gh-release` | 1 | yes |
-| `Nexus-Mods/upload-action@main` | 4 | yes |
-
-All third-party actions appear in the lock, and every workflow file has an entry. The four workflows that only call local reusable workflows are listed with `[]`.
-
-The lock does not do anything on its own. Whether it is enforced depends on the repository's Actions setting, which I could not see from the checkout. Confirm that enforcement is switched on.
-
-Findings that applied only to files no longer in this re-review's scope (WR old IN-01, IN-03, IN-04, IN-06) are not repeated here. They still stand in the earlier report's text if they are not otherwise resolved.
+No critical issues. The only behavioural risk in the four files is the sandbox exclusion (WR-03).
 
 ## Warnings
 
@@ -78,6 +62,12 @@ for attempt in 1 2 3; do
 done
 exit 1
 ```
+
+### WR-03: Committed `.claude/settings.json` takes `git commit` out of the sandbox for every clone
+
+**File:** `.claude/settings.json:2-4`
+**Issue:** `sandbox.excludedCommands: ["git commit *"]` runs any matching command outside the OS sandbox. The file is tracked, so everyone who clones the repository and opens it in Claude Code inherits the exclusion, not just the author. `git commit` is not inert. This repo sets `core.hooksPath` to `.githooks`, so each commit executes `.githooks/pre-commit`, and through it `dotnet test`. That runs the whole test project, including MSBuild targets and test code, with full filesystem and network access. The hook and the test sources are repo content, so a branch or PR checkout that edits them gets unsandboxed code execution on the next agent-driven commit. The exclusion also matches by command prefix, so it is wider than "a plain commit": `git commit -m x` followed by anything chained on the same line depends on how the matcher treats compound commands, which I could not confirm. The likely reason for the exclusion is that the hook needs `dotnet`, the nix store and the network (NuGet restore), which the sandbox blocks. That reason is valid, but a shared, committed setting is the wrong place for it.
+**Fix:** Move the exclusion to the untracked `.claude/settings.local.json`, so each developer opts in knowingly. If it must stay shared, narrow it to the exact invocation the workflow uses, for example `"git commit -m *"`, and document in `CONTRIBUTING.md` why commits run unsandboxed and that the hook is trusted code. Alternatively, allow the specific hosts and paths `dotnet test` needs in the sandbox config instead of leaving the sandbox.
 
 ## Info
 
@@ -115,11 +105,6 @@ run: |
 **Issue:** Carried forward unchanged. The `opened` and `edited` events can fire close together, and nothing serializes the runs. Both can see no nag comment and post a duplicate. The pattern `pastebin\.com\/(?:raw\/)?[A-Za-z0-9]{6,}` also accepts site pages such as `pastebin.com/archive` or `pastebin.com/signup` as a valid log, which clears the `needs log` label.
 **Fix:** Add `concurrency: { group: validate-issue-logs-${{ github.event.issue.number }}, cancel-in-progress: false }`. Tighten the ID to the 8-character form `[A-Za-z0-9]{8}\b`, or exclude the reserved page names.
 
-
-## Carried Forward (files unchanged since 7ede783, not re-reviewed)
-
-These findings from the previous report concern files outside this re-review's scope. They are still open and keep new IDs here.
-
 ### IN-05: `CONTRIBUTING.md` is stale about the tool manifest
 
 **File:** `CONTRIBUTING.md:61`
@@ -145,18 +130,39 @@ None of these is reachable from the current tests.
 
 ### IN-08: Nix dev shell depends on `pkgs.dotnet-sdk_8` surviving in nixos-26.11 (unverified)
 
-**File:** `flake.nix:15-16`
+**File:** `flake.nix:16`, `:20` (was `:15-16` before the dev-shell edit; the finding itself is unchanged)
 **Issue:** .NET 8 reached end of support on 2026-11-10, and nixpkgs sometimes marks or removes end-of-life SDKs on new release branches. I could not evaluate the flake offline. The commit log says the lock was verified, so this is a forward-looking risk rather than a defect. `build.yml` also uses `dotnet-version: 8.0.x`, which stays installable.
 **Fix:** If `nix develop` starts failing on an insecure or removed package, either allow the EOL package explicitly or follow the project's .NET upgrade plan and update `global.json` and the flake together.
 
+### IN-09: `FlexibleOptionWindowViewModel.WindowWidth` was made `double?` without a nullable use
+
+**File:** `Stardrop/ViewModels/FlexibleOptionWindowViewModel.cs:24-25`
+**Issue:** The three button-text annotations fix real CS8618 warnings. The `double?` change on `WindowWidth` does not. The field starts at 300, and the only writer (`FlexibleOptionWindow.axaml.cs:49`) assigns `windowWidth.Value` after an `is not null` check, so the value is never null. The widened type has two costs:
+- `FlexibleOptionWindow.axaml:12` binds `Width="{Binding WindowWidth}"`. Avalonia's `Width` is a non-nullable `double` whose default is `NaN`. Binding `null` to it is a binding conversion error, not a width reset, so any future code that sets `null` fails silently at runtime instead of at compile time.
+- `WarningWindowViewModel.WindowWidth` (`WarningWindowViewModel.cs:27`) is a plain `double` and is set from the same kind of `windowWidth.Value` call. The two sibling view models now disagree for no reason.
+
+No behaviour changes today, because nothing sets null. The `MessageText` annotation also does not match `MessageWindowViewModel.MessageText` (`MessageWindowViewModel.cs:8`), which stays a non-nullable `string`. I did not check whether that sibling still raises CS8618.
+**Fix:** Revert to `private double _windowWidth = 300;` and `public double WindowWidth { get { return _windowWidth; } set { this.RaiseAndSetIfChanged(ref _windowWidth, value); } }`. Keep the `string?` changes. The project goal is fewer nulls, and this change adds one.
+
+### IN-10: `flake.nix` description and formatting are out of step with the new packages
+
+**File:** `flake.nix:2`, `:15-16`
+**Issue:**
+- `description = "Stardrop dev shell (.NET 8 SDK)"` no longer describes the shell, which now also carries `act` and `gh`.
+- Lines 15 and 16 have trailing whitespace (`[ ` and `dotnet-sdk_8 `).
+- `act` runs workflows in containers, but the shell provides no Docker or Podman. The tool will fail on a machine that does not already have a container runtime, and nothing documents that requirement. `CONTRIBUTING.md` and the hook header say nothing about `act` or `gh`.
+- `gh` and `act` are not needed for the build or the tests, so the dev shell has grown beyond "build and test Stardrop".
+
+**Fix:** Update the description (for example "Stardrop dev shell (.NET 8 SDK, act, gh)"), strip the trailing spaces, and add one line to `CONTRIBUTING.md` saying `act` needs a running container runtime. If `act` and `gh` are personal conveniences, put them in a separate `devShells.tools` output instead of `default`.
+
+### IN-11: `.gitignore` `out/` pattern is unanchored
+
+**File:** `.gitignore:340`
+**Issue:** `out/` has no leading slash, so it matches a directory named `out` at any depth, for example a future `Stardrop/Assets/out/` or `docs/out/`. Git would then silently ignore new files there. Nothing tracked is affected today (`git ls-files` shows no path under an `out/` directory). The comment above the block says "dev shell and test/coverage output", but `out/` is not tied to a producer I could find (`grep out/` in `.github/workflows` finds nothing), so it is unclear which tool writes it.
+**Fix:** If it is a repo-root output folder, use `/out/`. Name the producing command in a comment next to it.
+
 ---
 
-_Reviewed: 2026-12-21_
-_Reviewer: Claude (gsd-code-reviewer)_
-_Depth: standard_
-
----
-
-_Reviewed: 2026-12-21_
+_Reviewed: 2026-12-22_
 _Reviewer: Claude (gsd-code-reviewer)_
 _Depth: standard_

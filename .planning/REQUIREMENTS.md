@@ -7,29 +7,29 @@
 
 ### Test Infrastructure
 
-- [ ] **TINF-01**: Developer can open `Stardrop/Stardrop.sln` in Rider and see the `Stardrop.Tests` xUnit (v2.9.3) project with its tests discovered
-- [ ] **TINF-02**: Developer can run all tests with `dotnet test Stardrop.Tests/Stardrop.Tests.csproj` inside the Nix flake devShell (`nix develop`, .NET 8 SDK pinned by `global.json`) and on CI's .NET 8 SDK; `RollForward=Major` in the test project only lets already-built test binaries run on a .NET 10-only runtime (e.g. Rider's runner)
-- [ ] **TINF-03**: Tests can access `internal` app types via `InternalsVisibleTo("Stardrop.Tests")` without widening accessibility to `public`
-- [ ] **TINF-04**: Tests that touch the file system run in an isolated per-test temp directory that is cleaned up, and destructive services refuse to operate outside a temp root under test
+- [x] **TINF-01**: Developer can open `Stardrop/Stardrop.sln` in Rider and see the `Stardrop.Tests` xUnit (v2.9.3) project with its tests discovered
+- [x] **TINF-02**: Developer can run all tests with `dotnet test Stardrop.Tests/Stardrop.Tests.csproj` inside the Nix flake devShell (`nix develop`, .NET 8 SDK pinned by `global.json`) and on CI's .NET 8 SDK; `RollForward=Major` in the test project only lets already-built test binaries run on a .NET 10-only runtime (e.g. Rider's runner)
+- [x] **TINF-03**: Tests can access `internal` app types via `InternalsVisibleTo("Stardrop.Tests")` without widening accessibility to `public`
+- [x] **TINF-04**: Tests that touch the file system run in an isolated per-test temp directory that is cleaned up, and destructive services refuse to operate outside a temp root under test
 - [ ] **TINF-05**: Tests that still touch legacy statics run in a serial `LegacyStatics` collection; all other tests run in parallel
-- [ ] **TINF-06**: Test output (`TestResults/`, coverage XML, report folders) is git-ignored and stale `Stardrop.Tests/bin|obj` are removed
-- [ ] **TINF-07**: A committed coverage scope includes Services/Utilities/Models/ViewModels and excludes Views, `App`, `Program`, `*.axaml.cs` and generated code
-- [ ] **TINF-08**: Tests are tagged with `Category` traits (Unit / Integration) so subsets can be run from Rider and CLI
+- [x] **TINF-06**: Test output (`TestResults/`, coverage XML, report folders) is git-ignored and stale `Stardrop.Tests/bin|obj` are removed
+- [x] **TINF-07**: A committed coverage scope includes Services/Utilities/Models/ViewModels and excludes Views, `App`, `Program`, `*.axaml.cs` and generated code
+- [x] **TINF-08**: Tests are tagged with `Category` traits (Unit / Integration) so subsets can be run from Rider and CLI
 
 ### CI
 
-- [ ] **CI-01**: A test job runs `dotnet test` on every pull request and on pushes to `development` and `stable`
-- [ ] **CI-02**: The test job lives in (or is called from) `build.yml`, so `package-and-release.yml`, version and nightly builds cannot package or release when tests fail
+- [x] **CI-01**: A test job runs `dotnet test` on every pull request and on pushes to `development` and `stable`
+- [x] **CI-02**: The test job lives in (or is called from) `build.yml`, so `package-and-release.yml`, version and nightly builds cannot package or release when tests fail
 - [ ] **CI-03**: CI fails when line coverage of the scoped code is below 60% (`coverlet.msbuild` threshold), and fails if coverage reports zero valid or zero covered lines
-- [ ] **CI-04**: The workflow run shows a ReportGenerator coverage summary in the GitHub job summary
-- [ ] **CI-05**: TRX test results are uploaded as artifacts on every run, including failed runs; the Cobertura coverage file is uploaded on every run whose tests pass, and the job summary states when a run produced no Cobertura (coverlet.msbuild writes none after a failing test run)
-- [ ] **CI-06**: Every CI build/publish command names an explicit project file (no ambiguous `dotnet build "Stardrop"`)
+- [x] **CI-04**: The workflow run shows a ReportGenerator coverage summary in the GitHub job summary
+- [x] **CI-05**: TRX test results are uploaded as artifacts on every run, including failed runs; the Cobertura coverage file is uploaded on every run whose tests pass, and the job summary states when a run produced no Cobertura (coverlet.msbuild writes none after a failing test run)
+- [x] **CI-06**: Every CI build/publish command names an explicit project file (no ambiguous `dotnet build "Stardrop"`)
 
 ### Pre-commit Hook
 
-- [ ] **HOOK-01**: A version-controlled pre-commit hook runs the unit tests and blocks the commit when any test fails
-- [ ] **HOOK-02**: The hook skips the test run when no C#, `.csproj`, `.sln`, `.props` or `.axaml` files are staged (e.g. docs-only or `.planning/` commits)
-- [ ] **HOOK-03**: A contributor enables the hook with one documented command (`core.hooksPath` setup), described in CONTRIBUTING.md
+- [x] **HOOK-01**: A version-controlled pre-commit hook runs the unit tests and blocks the commit when any test fails
+- [x] **HOOK-02**: The hook skips the test run when no C#, `.csproj`, `.sln`, `.props` or `.axaml` files are staged (e.g. docs-only or `.planning/` commits)
+- [x] **HOOK-03**: A contributor enables the hook with one documented command (`core.hooksPath` setup), described in CONTRIBUTING.md
 
 ### Seams
 
@@ -72,11 +72,11 @@
 
 ### Hardening
 
-- [ ] **HARD-01**: `global.json` pins the .NET 8 SDK (with roll-forward) and a minimal `Directory.Build.props` holds shared settings
+- [x] **HARD-01**: `global.json` pins the .NET 8 SDK (with roll-forward) and a minimal `Directory.Build.props` holds shared settings
 - [ ] **HARD-02**: Nullable warnings are errors (`WarningsAsErrors=nullable`), ratcheted per folder until it applies project-wide
 - [ ] **HARD-03**: An async-void analyzer (VSTHRD100) is enabled; `async void` remains only on UI event handlers
 - [ ] **HARD-04**: An architecture test fails if `Stardrop.Services` references Avalonia, `Program`, Views, ViewModels or the composition root
-- [ ] **HARD-05**: GitHub Actions added or touched by this project are pinned to commit SHAs
+- [x] **HARD-05**: GitHub Actions added or touched by this project are pinned to commit SHAs
 
 ### Bug Fixes
 
@@ -114,23 +114,23 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| TINF-01 | Phase 1 | Pending |
-| TINF-02 | Phase 1 | Pending |
-| TINF-03 | Phase 1 | Pending |
-| TINF-04 | Phase 1 | Pending |
+| TINF-01 | Phase 1 | Complete |
+| TINF-02 | Phase 1 | Complete |
+| TINF-03 | Phase 1 | Complete |
+| TINF-04 | Phase 1 | Complete |
 | TINF-05 | Phase 2 | Pending |
-| TINF-06 | Phase 1 | Pending |
-| TINF-07 | Phase 1 | Pending |
-| TINF-08 | Phase 1 | Pending |
-| CI-01 | Phase 1 | Pending |
-| CI-02 | Phase 1 | Pending |
+| TINF-06 | Phase 1 | Complete |
+| TINF-07 | Phase 1 | Complete |
+| TINF-08 | Phase 1 | Complete |
+| CI-01 | Phase 1 | Complete |
+| CI-02 | Phase 1 | Complete |
 | CI-03 | Phase 8 | Pending |
-| CI-04 | Phase 1 | Pending |
-| CI-05 | Phase 1 | Pending |
-| CI-06 | Phase 1 | Pending |
-| HOOK-01 | Phase 1 | Pending |
-| HOOK-02 | Phase 1 | Pending |
-| HOOK-03 | Phase 1 | Pending |
+| CI-04 | Phase 1 | Complete |
+| CI-05 | Phase 1 | Complete |
+| CI-06 | Phase 1 | Complete |
+| HOOK-01 | Phase 1 | Complete |
+| HOOK-02 | Phase 1 | Complete |
+| HOOK-03 | Phase 1 | Complete |
 | SEAM-01 | Phase 3 | Pending |
 | SEAM-02 | Phase 3 | Pending |
 | SEAM-03 | Phase 3 | Pending |
@@ -158,11 +158,11 @@
 | NULL-02 | Phase 5 | Pending |
 | NULL-03 | Phase 6 | Pending |
 | NULL-04 | Phase 8 | Pending |
-| HARD-01 | Phase 1 | Pending |
+| HARD-01 | Phase 1 | Complete |
 | HARD-02 | Phase 8 | Pending |
 | HARD-03 | Phase 8 | Pending |
 | HARD-04 | Phase 3 | Pending |
-| HARD-05 | Phase 1 | Pending |
+| HARD-05 | Phase 1 | Complete |
 | FIX-01 | Phase 5 | Pending |
 
 **Coverage:**

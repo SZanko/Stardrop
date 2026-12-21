@@ -12,7 +12,7 @@ The project starts by giving every developer a working xUnit suite: it runs in R
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Test Foundation & CI** - xUnit project in the solution, isolated test harness, pre-commit hook, CI test job gating packaging (coverage report-only)
+- [x] **Phase 1: Test Foundation & CI** - xUnit project in the solution, isolated test harness, pre-commit hook, CI test job gating packaging (coverage report-only) (completed 2026-12-22)
 - [ ] **Phase 2: Behaviour Characterization** - Pin current behaviour of pure utilities, translations and persisted JSON formats
 - [ ] **Phase 3: Testability Seams** - Injectable logging, settings, paths, OS, dispatcher, time and per-host HTTP behind interfaces; layering test
 - [ ] **Phase 4: Collections Extraction** - Collection matching, planning, reconciliation and store moved into tested `Stardrop.Services.Collections`
@@ -33,7 +33,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. A contributor enables the hook with the one command documented in CONTRIBUTING.md. After that, a commit with staged `.cs`/`.csproj` changes and a failing test is rejected, while a docs-only or `.planning/`-only commit goes through without running tests.
   4. Every PR, and every push to `development` or `stable`, runs a test job from `build.yml`. A deliberately failing test stops `package-and-release.yml`, version and nightly builds from packaging or releasing. Every build or publish command names an explicit project file, and every added or touched action is pinned to a commit SHA.
   5. Every CI run, including failed ones, uploads the TRX artifact. Every run whose tests pass also uploads the Cobertura artifact and shows a ReportGenerator coverage summary in the job summary; a run with failing tests states in the job summary that no coverage was produced. The summary is computed over the committed scope: Services, Utilities, Models and ViewModels, excluding Views, `App`, `Program`, `*.axaml.cs` and generated code. Coverage below 60% does not yet fail the build.
-**Plans**: 5/5 plans executed
+**Plans**: 5/5 plans complete
 Plans:
 **Wave 1**
 - [x] 01-01-PLAN.md — Tracer: xUnit 2.9.3 test project in Stardrop.sln runs EnumParserTests via InternalsVisibleTo (Category=Unit); global.json SDK 8 pin + Directory.Build.props
@@ -133,7 +133,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Test Foundation & CI | 5/5 | In Progress | - |
+| 1. Test Foundation & CI | 5/5 | Complete    | 2026-12-22 |
 | 2. Behaviour Characterization | 0/TBD | Not started | - |
 | 3. Testability Seams | 0/TBD | Not started | - |
 | 4. Collections Extraction | 0/TBD | Not started | - |

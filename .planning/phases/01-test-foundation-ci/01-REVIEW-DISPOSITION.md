@@ -43,9 +43,25 @@ findings:
     severity: info
     disposition: open
     title: "Nix dev shell depends on `pkgs.dotnet-sdk_8` surviving in nixos-26.11 (unverified)"
-open: 10
-total: 10
-recorded: 2026-12-21T19:05:08.861Z
+  - id: WR-03
+    severity: warning
+    disposition: open
+    title: "Tracked .claude/settings.json excludes `git commit *` from the sandbox for every clone"
+  - id: IN-09
+    severity: info
+    disposition: open
+    title: "FlexibleOptionWindowViewModel.WindowWidth changed to `double?` without need"
+  - id: IN-10
+    severity: info
+    disposition: open
+    title: "flake.nix description stale, trailing whitespace, act needs undocumented container runtime"
+  - id: IN-11
+    severity: info
+    disposition: open
+    title: "Unanchored `out/` in .gitignore"
+open: 14
+total: 14
+recorded: 2026-12-22T00:00:00.000Z
 ---
 
 # Phase 01: Code Review Disposition
@@ -62,6 +78,10 @@ recorded: 2026-12-21T19:05:08.861Z
 | IN-06 | info | open | - |
 | IN-07 | info | open | - |
 | IN-08 | info | open | - |
+| WR-03 | warning | open | - |
+| IN-09 | info | open | - |
+| IN-10 | info | open | - |
+| IN-11 | info | open | - |
 
 Dispositions: `open` (recorded, not yet triaged), `fixed`, `skipped`, `deferred`.
 Set `deferred` by hand and put the reason in the Source cell; both are preserved. A `|` in the reason is kept as prose and escaped on the next run.

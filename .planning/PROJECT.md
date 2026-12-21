@@ -22,10 +22,12 @@ Any developer can open the solution in Rider, run a real unit-test suite against
 - ✓ Launching SMAPI (incl. `--start-smapi`), single-instance NXM forwarding — existing
 - ✓ Themes and 17 UI translations — existing
 - ✓ CI builds/packages for win/osx/linux x64+arm64 and release uploads — existing
+- ✓ xUnit test project (`Stardrop.Tests`) added to the solution, discoverable and runnable in JetBrains Rider and via `dotnet test` — Phase 1
+- ✓ GitHub Actions test stage running on every PR and on pushes to `development`/`stable`; build/package jobs depend on it passing — Phase 1
+- ✓ Version-controlled git pre-commit hook runs the unit tests and blocks the commit on failure; skips when no C#/project files are staged (e.g. docs-only commits); one-step setup documented for contributors — Phase 1
 
 ### Active
 
-- [ ] xUnit test project (`Stardrop.Tests`) added to the solution, discoverable and runnable in JetBrains Rider and via `dotnet test`
 - [ ] Non-UI logic extracted out of `MainWindow.axaml.cs` (~3,670 lines), `MainWindowCollections.cs` (~2,170 lines) and `MainWindowViewModel.cs` (~1,570 lines) into small, focused service classes; views keep only event wiring
 - [ ] Extracted services receive dependencies (settings, HttpClient, paths, process launcher) via constructor injection behind interfaces; existing statics (`Program.settings`, `Nexus`, `SMAPI.Process`) become thin adapters
 - [ ] Unit tests for pure utilities: `Pathing`, `ManifestParser`, NXM link parsing, `EnumParser`, JSON converters, version comparison
@@ -34,9 +36,7 @@ Any developer can open the solution in Rider, run a real unit-test suite against
 - [ ] Unit tests for Nexus/SMAPI/GitHub clients against mocked HTTP responses
 - [ ] Null minimized: nullable-reference warnings fixed; models use non-null defaults (empty strings/collections), Try-pattern or result types instead of returning null, and `?` only where absence is a genuine domain state
 - [ ] Bugs surfaced by tests fixed as they're found (e.g. `async void` view-model methods, silently swallowed exceptions, per-call `HttpClient`)
-- [ ] GitHub Actions test stage running on every PR and on pushes to `development`/`stable`; build/package jobs depend on it passing
 - [ ] Coverlet coverage collected in CI with a hard gate: build fails below 60% line coverage on the tested code
-- [ ] Version-controlled git pre-commit hook runs the unit tests and blocks the commit on failure; skips when no C#/project files are staged (e.g. docs-only commits); one-step setup documented for contributors
 
 ### Out of Scope
 
@@ -96,4 +96,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-21 after initialization*
+*Last updated: 2026-12-22 after Phase 1*

@@ -1,7 +1,9 @@
 {
   description = "Stardrop dev shell (.NET 8 SDK)";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+  inputs = {
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
+  };
 
   outputs = { self, nixpkgs }:
     let

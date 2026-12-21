@@ -15,8 +15,9 @@ repo_root=$(git rev-parse --show-toplevel)
 cd "$repo_root"
 
 # -z avoids core.quotePath quoting of non-ASCII names, which would break the end-anchored match.
+# --no-renames reports a rename as delete + add, so renaming A.cs to A.txt still lists A.cs.
 # File names are only matched, never passed to a command.
-if ! git diff --cached --name-only -z --diff-filter=ACDMRT | tr '\0' '\n' | grep -E -q '\.(cs|csproj|sln|props|axaml)$'; then
+if ! git diff --cached --name-only -z --no-renames --diff-filter=ACDMT | tr '\0' '\n' | grep -E -q '\.(cs|csproj|sln|props|axaml)$'; then
     exit 0
 fi
 

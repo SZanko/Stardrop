@@ -231,6 +231,21 @@ else
     report "not ok" cs_deleted_failing "rc=$commit_rc"
 fi
 
+# cs_renamed_away_failing: renaming a tracked .cs file to a non-code extension removes it from
+# the build, so the tests must still run (rename detection would hide the .cs side).
+new_repo cs_renamed_away_failing
+STUB_DOTNET_EXIT=1
+export STUB_DOTNET_EXIT
+"$GIT" -C "$repo" mv src/Old.cs src/Old.txt
+before=$(head_of)
+run_commit "$repo" cs_renamed_away_failing
+after=$(head_of)
+if [ "$commit_rc" -ne 0 ] && [ "$before" = "$after" ] && stub_ran_tests; then
+    report ok cs_renamed_away_failing
+else
+    report "not ok" cs_renamed_away_failing "rc=$commit_rc"
+fi
+
 # non_ascii_failing: core.quotePath is at its default (quoting on).
 new_repo non_ascii_failing
 STUB_DOTNET_EXIT=1

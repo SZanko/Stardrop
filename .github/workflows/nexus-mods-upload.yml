@@ -30,14 +30,14 @@ jobs:
         run: |
           TAG="${CLEANED_VERSION}"
           echo "CLEANED_VERSION=${TAG#v}" >> $GITHUB_ENV
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/download-artifact@v8.0.2
         with:
           pattern: release-artifacts-*
           merge-multiple: true
       - name: Upload mod to NexusMods
         id: upload
-        uses: Nexus-Mods/upload-action@63b8e77630af2d367f4c5bb27a5f5f926485d427 # main as of 2026-12-21 (latest tag v1.0.0-beta.11)
+        uses: Nexus-Mods/upload-action@main
         with:
           api_key: ${{ secrets.NEXUS_API_KEY }}
           file_id: ${{ vars.NEXUS_MAC_ARM_FILE_GROUP_ID }}
@@ -57,14 +57,14 @@ jobs:
         run: |
           TAG="${CLEANED_VERSION}"
           echo "CLEANED_VERSION=${TAG#v}" >> $GITHUB_ENV
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/download-artifact@v8.0.2
         with:
           pattern: release-artifacts-*
           merge-multiple: true
       - name: Upload mod to NexusMods
         id: upload
-        uses: Nexus-Mods/upload-action@63b8e77630af2d367f4c5bb27a5f5f926485d427 # main as of 2026-12-21 (latest tag v1.0.0-beta.11)
+        uses: Nexus-Mods/upload-action@main
         with:
           api_key: ${{ secrets.NEXUS_API_KEY }}
           file_id: ${{ vars.NEXUS_MAC_FILE_GROUP_ID }}
@@ -84,14 +84,14 @@ jobs:
         run: |
           TAG="${CLEANED_VERSION}"
           echo "CLEANED_VERSION=${TAG#v}" >> $GITHUB_ENV
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/download-artifact@v8.0.2
         with:
           pattern: release-artifacts-*
           merge-multiple: true
       - name: Upload mod to NexusMods
         id: upload
-        uses: Nexus-Mods/upload-action@63b8e77630af2d367f4c5bb27a5f5f926485d427 # main as of 2026-12-21 (latest tag v1.0.0-beta.11)
+        uses: Nexus-Mods/upload-action@main
         with:
           api_key: ${{ secrets.NEXUS_API_KEY }}
           file_id: ${{ vars.NEXUS_LINUX_FILE_GROUP_ID }}
@@ -111,14 +111,14 @@ jobs:
         run: |
           TAG="${CLEANED_VERSION}"
           echo "CLEANED_VERSION=${TAG#v}" >> $GITHUB_ENV
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/download-artifact@v8.0.2
         with:
           pattern: release-artifacts-*
           merge-multiple: true
       - name: Upload mod to NexusMods
         id: upload
-        uses: Nexus-Mods/upload-action@63b8e77630af2d367f4c5bb27a5f5f926485d427 # main as of 2026-12-21 (latest tag v1.0.0-beta.11)
+        uses: Nexus-Mods/upload-action@main
         with:
           api_key: ${{ secrets.NEXUS_API_KEY }}
           file_id: ${{ vars.NEXUS_WINDOWS_FILE_GROUP_ID }}

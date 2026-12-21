@@ -8,7 +8,7 @@
 ### Test Infrastructure
 
 - [ ] **TINF-01**: Developer can open `Stardrop/Stardrop.sln` in Rider and see the `Stardrop.Tests` xUnit (v2.9.3) project with its tests discovered
-- [ ] **TINF-02**: Developer can run all tests with `dotnet test Stardrop.Tests/Stardrop.Tests.csproj` on a machine that has only the .NET 10 runtime (`RollForward=Major` in the test project only) and on CI's .NET 8 SDK
+- [ ] **TINF-02**: Developer can run all tests with `dotnet test Stardrop.Tests/Stardrop.Tests.csproj` inside the Nix flake devShell (`nix develop`, .NET 8 SDK pinned by `global.json`) and on CI's .NET 8 SDK; `RollForward=Major` in the test project only lets already-built test binaries run on a .NET 10-only runtime (e.g. Rider's runner)
 - [ ] **TINF-03**: Tests can access `internal` app types via `InternalsVisibleTo("Stardrop.Tests")` without widening accessibility to `public`
 - [ ] **TINF-04**: Tests that touch the file system run in an isolated per-test temp directory that is cleaned up, and destructive services refuse to operate outside a temp root under test
 - [ ] **TINF-05**: Tests that still touch legacy statics run in a serial `LegacyStatics` collection; all other tests run in parallel
@@ -22,7 +22,7 @@
 - [ ] **CI-02**: The test job lives in (or is called from) `build.yml`, so `package-and-release.yml`, version and nightly builds cannot package or release when tests fail
 - [ ] **CI-03**: CI fails when line coverage of the scoped code is below 60% (`coverlet.msbuild` threshold), and fails if coverage reports zero valid or zero covered lines
 - [ ] **CI-04**: The workflow run shows a ReportGenerator coverage summary in the GitHub job summary
-- [ ] **CI-05**: TRX test results and Cobertura coverage files are uploaded as artifacts on every run, including failed runs
+- [ ] **CI-05**: TRX test results are uploaded as artifacts on every run, including failed runs; the Cobertura coverage file is uploaded on every run whose tests pass, and the job summary states when a run produced no Cobertura (coverlet.msbuild writes none after a failing test run)
 - [ ] **CI-06**: Every CI build/publish command names an explicit project file (no ambiguous `dotnet build "Stardrop"`)
 
 ### Pre-commit Hook
@@ -177,4 +177,4 @@
 
 ---
 *Requirements defined: 2026-12-21*
-*Last updated: 2026-12-21 after roadmap creation (traceability mapped)*
+*Last updated: 2026-12-21 after Phase 1 planning (TINF-02 reworded per D-03; CI-05 per the Phase 1 coverage decision)*

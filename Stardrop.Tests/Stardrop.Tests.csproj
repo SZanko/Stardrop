@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- D-03: only so already-built test binaries can run on a 10-only runtime (e.g. Rider's runner). -->
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+
+  <!-- Coverage scope (TINF-07). Inert unless CollectCoverage=true is passed. No Threshold in Phase 1. -->
+  <PropertyGroup>
+    <Include>[Stardrop]Stardrop.Models.*,[Stardrop]Stardrop.Utilities.*,[Stardrop]Stardrop.ViewModels.*,[Stardrop]Stardrop.Services.*</Include>
+    <ExcludeByAttribute>GeneratedCode,CompilerGenerated,ExcludeFromCodeCoverage</ExcludeByAttribute>
+    <ExcludeByFile>**/*.axaml.cs,**/Views/**/*.cs</ExcludeByFile>
+    <CoverletOutputFormat>cobertura</CoverletOutputFormat>
+    <CoverletOutput>$(MSBuildThisFileDirectory)TestResults/coverage/</CoverletOutput>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
+    <PackageReference Include="coverlet.msbuild" Version="10.1.1" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Stardrop\Stardrop.csproj" />
+  </ItemGroup>
+</Project>

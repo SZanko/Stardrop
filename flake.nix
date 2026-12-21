@@ -1,0 +1,20 @@
+{
+  description = "Stardrop dev shell (.NET 8 SDK)";
+
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+
+  outputs = { self, nixpkgs }:
+    let
+      systems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+      forAll = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
+    in {
+      devShells = forAll (pkgs: {
+        default = pkgs.mkShell {
+          packages = [ pkgs.dotnet-sdk_8 ];
+          DOTNET_ROOT = "${pkgs.dotnet-sdk_8}/share/dotnet";
+          DOTNET_NOLOGO = "1";
+          DOTNET_CLI_TELEMETRY_OPTOUT = "1";
+        };
+      });
+    };
+}

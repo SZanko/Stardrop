@@ -11,7 +11,7 @@
 - [x] **TINF-02**: Developer can run all tests with `dotnet test Stardrop.Tests/Stardrop.Tests.csproj` inside the Nix flake devShell (`nix develop`, .NET 8 SDK pinned by `global.json`) and on CI's .NET 8 SDK; `RollForward=Major` in the test project only lets already-built test binaries run on a .NET 10-only runtime (e.g. Rider's runner)
 - [x] **TINF-03**: Tests can access `internal` app types via `InternalsVisibleTo("Stardrop.Tests")` without widening accessibility to `public`
 - [x] **TINF-04**: Tests that touch the file system run in an isolated per-test temp directory that is cleaned up, and destructive services refuse to operate outside a temp root under test
-- [ ] **TINF-05**: Tests that still touch legacy statics run in a serial `LegacyStatics` collection; all other tests run in parallel
+- [x] **TINF-05**: Tests that still touch legacy statics run in a serial `LegacyStatics` collection; all other tests run in parallel
 - [x] **TINF-06**: Test output (`TestResults/`, coverage XML, report folders) is git-ignored and stale `Stardrop.Tests/bin|obj` are removed
 - [x] **TINF-07**: A committed coverage scope includes Services/Utilities/Models/ViewModels and excludes Views, `App`, `Program`, `*.axaml.cs` and generated code
 - [x] **TINF-08**: Tests are tagged with `Category` traits (Unit / Integration) so subsets can be run from Rider and CLI
@@ -55,9 +55,9 @@
 
 ### Unit Tests
 
-- [ ] **TEST-01**: Pure utilities are covered: `Pathing` pure functions, `ManifestParser` (BOM, comments, trailing commas), NXM link parsing, `EnumParser`, JSON converters, checksum, version comparison
-- [ ] **TEST-02**: Every `i18n/*.json` file has the same keys as `default.json` (key-parity test)
-- [ ] **TEST-03**: Every persisted type (`Settings`, `ClientData`, `Profile`, caches) round-trips, and loads safely from fixtures with explicit nulls, missing keys and older-release shapes
+- [x] **TEST-01**: Pure utilities are covered: `Pathing` pure functions, `ManifestParser` (BOM, comments, trailing commas), NXM link parsing, `EnumParser`, JSON converters, checksum, version comparison
+- [x] **TEST-02**: Every `i18n/*.json` file has the same keys as `default.json` (key-parity test)
+- [x] **TEST-03**: Every persisted type (`Settings`, `ClientData`, `Profile`, caches) round-trips, and loads safely from fixtures with explicit nulls, missing keys and older-release shapes
 - [ ] **TEST-04**: Collections logic is covered: `CollectionReferenceMatcher`, collection update planning/reconciliation, collection store
 - [ ] **TEST-05**: View models are covered: mod filtering/grouping/counts and profile editing
 - [ ] **TEST-06**: Nexus, SMAPI and GitHub clients are covered against stubbed HTTP (success, 401/403/404/429/5xx, timeout, malformed body) using redacted fixtures
@@ -118,7 +118,7 @@
 | TINF-02 | Phase 1 | Complete |
 | TINF-03 | Phase 1 | Complete |
 | TINF-04 | Phase 1 | Complete |
-| TINF-05 | Phase 2 | Pending |
+| TINF-05 | Phase 2 | Complete |
 | TINF-06 | Phase 1 | Complete |
 | TINF-07 | Phase 1 | Complete |
 | TINF-08 | Phase 1 | Complete |
@@ -147,9 +147,9 @@
 | EXTR-06 | Phase 8 | Pending |
 | EXTR-07 | Phase 6 | Pending |
 | EXTR-08 | Phase 4 | Pending |
-| TEST-01 | Phase 2 | Pending |
-| TEST-02 | Phase 2 | Pending |
-| TEST-03 | Phase 2 | Pending |
+| TEST-01 | Phase 2 | Complete |
+| TEST-02 | Phase 2 | Complete |
+| TEST-03 | Phase 2 | Complete |
 | TEST-04 | Phase 4 | Pending |
 | TEST-05 | Phase 6 | Pending |
 | TEST-06 | Phase 5 | Pending |

@@ -13,7 +13,7 @@ The project starts by giving every developer a working xUnit suite: it runs in R
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Test Foundation & CI** - xUnit project in the solution, isolated test harness, pre-commit hook, CI test job gating packaging (coverage report-only) (completed 2026-12-22)
-- [ ] **Phase 2: Behaviour Characterization** - Pin current behaviour of pure utilities, translations and persisted JSON formats
+- [x] **Phase 2: Behaviour Characterization** - Pin current behaviour of pure utilities, translations and persisted JSON formats (completed 2026-12-22)
 - [ ] **Phase 3: Testability Seams** - Injectable logging, settings, paths, OS, dispatcher, time and per-host HTTP behind interfaces; layering test
 - [ ] **Phase 4: Collections Extraction** - Collection matching, planning, reconciliation and store moved into tested `Stardrop.Services.Collections`
 - [ ] **Phase 5: Stores, Clients & Process** - One null-safe atomic store per JSON file; Nexus/SMAPI/GitHub clients tested against stubbed HTTP
@@ -56,7 +56,7 @@ Plans:
   3. `Settings`, `ClientData`, `Profile` and the cache types round-trip. Loading them from committed fixtures with explicit `null`s, missing keys and older-release shapes produces today's outcome, which the tests pin even where it is wrong rather than quietly correcting it.
   4. Tests that touch legacy statics (`Program.settings`, `Pathing` defaults) run serially in the `LegacyStatics` collection, and all other tests run in parallel. Repeated full runs pass with no dependence on test order.
   5. The `ManifestParser` fallback `JsonException` is fixed in its own commit, and its test flips from pinned-buggy to correct. This is the first use of the FIX-01 convention.
-**Plans**: 7/7 plans executed
+**Plans**: 7/7 plans complete
 Plans:
 **Wave 1**
 - [x] 02-01-PLAN.md — Tracer: LegacyStatics serial collection (definition, scope, base) proven by PathingLegacyTests; scope/meta guards narrowing the Phase 1 statics rule; 3x + serial full runs (TINF-05, TEST-01)
@@ -145,7 +145,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Test Foundation & CI | 5/5 | Complete    | 2026-12-22 |
-| 2. Behaviour Characterization | 7/7 | In Progress | - |
+| 2. Behaviour Characterization | 7/7 | Complete    | 2026-12-22 |
 | 3. Testability Seams | 0/TBD | Not started | - |
 | 4. Collections Extraction | 0/TBD | Not started | - |
 | 5. Stores, Clients & Process | 0/TBD | Not started | - |

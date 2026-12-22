@@ -56,12 +56,12 @@ Plans:
   3. `Settings`, `ClientData`, `Profile` and the cache types round-trip. Loading them from committed fixtures with explicit `null`s, missing keys and older-release shapes produces today's outcome, which the tests pin even where it is wrong rather than quietly correcting it.
   4. Tests that touch legacy statics (`Program.settings`, `Pathing` defaults) run serially in the `LegacyStatics` collection, and all other tests run in parallel. Repeated full runs pass with no dependence on test order.
   5. The `ManifestParser` fallback `JsonException` is fixed in its own commit, and its test flips from pinned-buggy to correct. This is the first use of the FIX-01 convention.
-**Plans**: 7 plans
+**Plans**: 3/7 plans executed
 Plans:
 **Wave 1**
-- [ ] 02-01-PLAN.md — Tracer: LegacyStatics serial collection (definition, scope, base) proven by PathingLegacyTests; scope/meta guards narrowing the Phase 1 statics rule; 3x + serial full runs (TINF-05, TEST-01)
-- [ ] 02-02-PLAN.md — Tracer: fixture loader, PersistedJson option mirror, csproj copy and -text; Settings and ClientData persisted-format pins (TEST-03)
-- [ ] 02-03-PLAN.md — Tracer: ManifestParser pin commit, then separate FIX-01-convention fix commit returning null for unparseable manifests (TEST-01, SC5)
+- [x] 02-01-PLAN.md — Tracer: LegacyStatics serial collection (definition, scope, base) proven by PathingLegacyTests; scope/meta guards narrowing the Phase 1 statics rule; 3x + serial full runs (TINF-05, TEST-01)
+- [x] 02-02-PLAN.md — Tracer: fixture loader, PersistedJson option mirror, csproj copy and -text; Settings and ClientData persisted-format pins (TEST-03)
+- [x] 02-03-PLAN.md — Tracer: ManifestParser pin commit, then separate FIX-01-convention fix commit returning null for unparseable manifests (TEST-01, SC5)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 02-04-PLAN.md — Tracer: Pathing pure functions incl. zip-slip guard; NXM link parsing; Toolkit checksum, URL allow-list and sizes (TEST-01)
@@ -145,7 +145,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Test Foundation & CI | 5/5 | Complete    | 2026-12-22 |
-| 2. Behaviour Characterization | 0/7 | Planned | - |
+| 2. Behaviour Characterization | 3/7 | In Progress | - |
 | 3. Testability Seams | 0/TBD | Not started | - |
 | 4. Collections Extraction | 0/TBD | Not started | - |
 | 5. Stores, Clients & Process | 0/TBD | Not started | - |

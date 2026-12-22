@@ -1,0 +1,55 @@
+{
+  "sourceid": "stardewvalley-fixture-collection",
+  "Slug": "fixture-collection",
+  "DomainName": "stardewvalley",
+  "RevisionNumber": 3,
+  "Name": "Fixture Collection",
+  "Curator": "Fixture Author",
+  "Summary": "A fixture collection",
+  "InstallInstructions": null,
+  "RecommendsNewProfile": true,
+  "InstallTimestamp": "2024-05-06T07:08:09.1234567Z",
+  "LastRefreshTimestamp": null,
+  "LatestRevisionNumber": null,
+  "PendingRevisionNumber": null,
+  "ProfileName": "Fixture Collection Profile",
+  "Mods": [
+    {
+      "Name": "Fixture Mod A",
+      "Version": "1.0.0",
+      "Author": "Fixture Author",
+      "IsOptional": false,
+      "Phase": 0,
+      "SourceType": "Nexus",
+      "UpdatePolicy": "exact",
+      "Tag": null,
+      "NexusModId": 1,
+      "NexusFileId": 2,
+      "ExternalUri": null,
+      "Md5Checksum": null,
+      "FileExpression": null,
+      "LogicalFilename": null,
+      "SizeBytes": 1024,
+      "SourceArchivePath": null,
+      "InstalledMods": [
+        {
+          "UniqueId": "Fixture.ModA",
+          "FolderName": "FixtureModA"
+        }
+      ],
+      "OverlayTargets": [],
+      "StoredOverlayName": null,
+      "FileHashes": [],
+      "UnmatchedFileCount": 0,
+      "Status": 3,
+      "FailureReason": null
+    }
+  ],
+  "Rules": [
+    {
+      "Type": "Requires",
+      "SourceIndex": 0,
+      "TargetIndex": 1
+    }
+  ]
+}

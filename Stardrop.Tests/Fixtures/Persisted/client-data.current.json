@@ -1,0 +1,36 @@
+{
+  "ModInstallData": [
+    {
+      "UniqueId": "Fixture.ModA",
+      "SourceId": null,
+      "InstallTimestamp": "2024-05-06T07:08:09.1234567Z",
+      "LastUpdateTimestamp": null
+    },
+    {
+      "UniqueId": "Fixture.ModB",
+      "SourceId": "stardewvalley-fixture",
+      "InstallTimestamp": "2024-06-07T08:09:10Z",
+      "LastUpdateTimestamp": "2024-07-08T09:10:11.5Z"
+    }
+  ],
+  "ColumnActiveStates": {
+    "Name": true,
+    "Version": false,
+    "Author": true
+  },
+  "ColumnOrder": {
+    "Name": 0,
+    "Version": 2,
+    "Author": 1
+  },
+  "LastSessionData": {
+    "Height": 650.5,
+    "Width": 1111,
+    "PositionX": -5,
+    "PositionY": 40
+  },
+  "IgnoredUpdates": {
+    "Fixture.ModA": "2.0.0",
+    "Fixture.ModB": "3.1.0-beta"
+  }
+}

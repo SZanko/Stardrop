@@ -1,0 +1,23 @@
+{
+  "ModInstallData": [
+    {
+      "UniqueId": "Fixture.ModA",
+      "InstallTimestamp": "2023-01-02T03:04:05Z",
+      "LastUpdateTimestamp": null
+    }
+  ],
+  "ColumnActiveStates": {
+    "Name": true,
+    "Version": false
+  },
+  "ColumnOrder": {
+    "Name": 0,
+    "Version": 1
+  },
+  "LastSessionData": {
+    "Height": 700,
+    "Width": 1200,
+    "PositionX": 10,
+    "PositionY": 20
+  }
+}

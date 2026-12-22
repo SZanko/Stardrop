@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text.Json;
 using Stardrop.Models;
@@ -272,7 +273,7 @@ namespace Stardrop.Tests
         [InlineData(7, NexusServers.Singapore)]
         public void Load_PreferredNexusServerNumber_MapsToNamedServer(int number, NexusServers expected)
         {
-            var settings = Load($"{{\"PreferredNexusServer\":{number}}}");
+            var settings = Load($"{{\"PreferredNexusServer\":{number.ToString(CultureInfo.InvariantCulture)}}}");
 
             Assert.NotNull(settings);
             Assert.Equal(expected, settings.PreferredNexusServer);
@@ -285,7 +286,7 @@ namespace Stardrop.Tests
         [InlineData(-1)]
         public void Load_PreferredNexusServerNumber_UndefinedValueIsAcceptedAsIs(int number)
         {
-            var settings = Load($"{{\"PreferredNexusServer\":{number}}}");
+            var settings = Load($"{{\"PreferredNexusServer\":{number.ToString(CultureInfo.InvariantCulture)}}}");
 
             // PIN: wrong, an undefined number is neither rejected nor reset; the numeric wire contract is today's behaviour
             Assert.NotNull(settings);

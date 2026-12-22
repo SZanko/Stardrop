@@ -69,6 +69,22 @@ All test and coverage output is git-ignored.
 
 Tests that touch the file system use `TempDirectory` (`Stardrop.Tests/Infrastructure`), which refuses paths outside its per-test root.
 
+## Translations
+
+`TranslationParityTests` checks every `Stardrop/i18n/*.json` file against `default.json`. New keys are added to `default.json` first (project convention), so they show up as missing in every other language.
+
+The committed baseline `Stardrop.Tests/Fixtures/i18n/parity-baseline.json` records the known gaps per language (keys a translation lacks, and stale keys it has that `default.json` no longer has). The test fails on any gap or stale key that is not in the baseline. It also fails when a recorded gap has been filled or a stale key removed but its baseline entry is still there, so the baseline only shrinks unless someone changes it on purpose.
+
+Regenerate the baseline with:
+
+```sh
+STARDROP_UPDATE_I18N_BASELINE=1 dotnet test Stardrop.Tests/Stardrop.Tests.csproj --filter "FullyQualifiedName~TranslationParityTests"
+```
+
+That run always fails after writing the file. Review `git diff` of the baseline, then run the tests again without the variable and commit the baseline together with the translation change. The switch is refused when `CI=true`.
+
+These rules have no baseline and always apply: the file is a valid JSON object (comments and trailing commas are allowed, as in the app), every value is a non-empty string, and no key repeats, not even in a different case.
+
 ## Pre-commit hook
 
 The repository contains an opt-in pre-commit hook in `.githooks/`. Nothing enables it automatically. Enable it once per clone with a single command:

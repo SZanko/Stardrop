@@ -26,4 +26,9 @@
   <ItemGroup>
     <ProjectReference Include="..\Stardrop\Stardrop.csproj" />
   </ItemGroup>
+
+  <!-- Committed fixtures are read from the test output (Fixtures.ReadText). Update, not Include: the SDK already globs them as None. -->
+  <ItemGroup>
+    <None Update="Fixtures\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

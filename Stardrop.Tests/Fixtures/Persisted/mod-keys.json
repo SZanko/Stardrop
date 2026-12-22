@@ -1,0 +1,12 @@
+[
+  {
+    "UniqueId": "Fixture.ModA",
+    "Name": "Fixture Mod A",
+    "PageUrl": "https://www.nexusmods.com/stardewvalley/mods/1"
+  },
+  {
+    "UniqueId": "Fixture.ModB",
+    "Name": "Fixture Mod B",
+    "PageUrl": "https://www.nexusmods.com/stardewvalley/mods/1"
+  }
+]

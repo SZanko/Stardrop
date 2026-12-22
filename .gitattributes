@@ -2,3 +2,6 @@
 *    text=auto
 *.sh text      eol=lf
 .githooks/** text eol=lf
+
+# Test fixtures: keep bytes exactly as committed
+Stardrop.Tests/Fixtures/** -text

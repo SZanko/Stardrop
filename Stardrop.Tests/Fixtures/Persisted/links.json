@@ -1,0 +1,16 @@
+[
+  {
+    "Link": "nxm://stardewvalley/mods/1/files/2?key=fixturekey&expires=1700000000&user_id=1",
+    "Timestamp": "2024-05-06T07:08:09.1234567Z",
+    "Purpose": 0
+  },
+  {
+    "Link": "nxm://stardewvalley/collections/fixture-slug/revisions/1?key=fixturekey&expires=1700000000&user_id=1",
+    "Timestamp": "2024-06-07T08:09:10Z",
+    "Purpose": 1
+  },
+  {
+    "Link": "nxm://stardewvalley/mods/1/files/3?key=fixturekey&expires=1700000000&user_id=1",
+    "Timestamp": "2024-07-08T09:10:11Z"
+  }
+]

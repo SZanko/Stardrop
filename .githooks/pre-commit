@@ -1,0 +1,42 @@
+#!/bin/sh
+# Stardrop pre-commit hook: runs the Category=Unit tests when staged files could affect them.
+#
+# Enable once per clone:  git config core.hooksPath .githooks
+# Bypass for one commit:  git commit --no-verify   (CI is the real gate)
+#
+# The hook runs only when the commit stages a .cs, .csproj, .sln, .props or .axaml file
+# (including deletions). It tests the working tree as it sits on disk, not the index, so
+# unstaged edits to staged files are tested too. It never modifies the index or the
+# working tree.
+set -eu
+
+# Always run from the repository root: this is also where global.json applies.
+repo_root=$(git rev-parse --show-toplevel)
+cd "$repo_root"
+
+# -z avoids core.quotePath quoting of non-ASCII names, which would break the end-anchored match.
+# --no-renames reports a rename as delete + add, so renaming A.cs to A.txt still lists A.cs.
+# File names are only matched, never passed to a command.
+if ! git diff --cached --name-only -z --no-renames --diff-filter=ACDMT | tr '\0' '\n' | grep -E -q '\.(cs|csproj|sln|props|axaml)$'; then
+    exit 0
+fi
+
+if ! command -v dotnet >/dev/null 2>&1; then
+    echo "pre-commit: 'dotnet' not found on PATH." >&2
+    echo "pre-commit: enter the dev shell first ('nix develop' or 'direnv allow'), or commit with --no-verify." >&2
+    exit 1
+fi
+
+# global.json pins the .NET 8 SDK. Outside the dev shell a machine with only a newer SDK
+# refuses to run dotnet here; say so instead of reporting a generic test failure.
+if ! dotnet --version >/dev/null 2>&1; then
+    echo "pre-commit: 'dotnet' cannot find the .NET 8 SDK pinned by global.json." >&2
+    echo "pre-commit: enter the dev shell first ('nix develop' or 'direnv allow'), or commit with --no-verify." >&2
+    exit 1
+fi
+
+echo "pre-commit: running unit tests (Category=Unit)..."
+if ! dotnet test Stardrop.Tests/Stardrop.Tests.csproj --filter "Category=Unit" --nologo --verbosity minimal; then
+    echo "pre-commit: unit tests failed; commit blocked (bypass: git commit --no-verify)" >&2
+    exit 1
+fi

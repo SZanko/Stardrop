@@ -1,0 +1,17 @@
+{
+  "LastRuntime": "2024-05-06T07:08:09Z",
+  "Mods": [
+    {
+      "UniqueId": "Fixture.ModA",
+      "SuggestedVersion": "1.2.0",
+      "Status": 1,
+      "Link": "https://www.nexusmods.com/stardewvalley/mods/1"
+    },
+    {
+      "UniqueId": "Fixture.ModB",
+      "SuggestedVersion": "2.0.1",
+      "Status": 1,
+      "Link": "https://www.nexusmods.com/stardewvalley/mods/1"
+    }
+  ]
+}

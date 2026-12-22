@@ -1,0 +1,54 @@
+{
+  "skills": {
+    "analyzing-dotnet-performance": {
+      "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+      "computedHash": "54439c853c77eb28c3ed44c12e2405d53409d37496b55b17fe386f0adc2ab85d",
+      "skillPath": "plugins/dotnet-diag/skills/analyzing-dotnet-performance/SKILL.md",
+      "source": "dotnet/skills",
+      "sourceType": "github"
+    },
+    "csharp-docs": {
+      "commit": "ff621dadd3b03a0494ee6cc1ed6a51972288839f",
+      "computedHash": "1ee3057e274d274947dbaebc25c48d692ba05c7318cbbb02eb7e03bea07179c4",
+      "skillPath": "skills/csharp-docs/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "dotnet-pinvoke": {
+      "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+      "computedHash": "59af45efbb3479bf5b3111f9c1ebba8132e0a2b81f26a4988b62a35e69b088a3",
+      "skillPath": "plugins/dotnet-advanced/skills/dotnet-pinvoke/SKILL.md",
+      "source": "dotnet/skills",
+      "sourceType": "github"
+    },
+    "microsoft-code-reference": {
+      "commit": "ff621dadd3b03a0494ee6cc1ed6a51972288839f",
+      "computedHash": "feaf60eb85f3077355d9a3e29bdf95c90d3f1473400327c7bd36034101e3d48c",
+      "skillPath": "skills/microsoft-code-reference/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "migrate-nullable-references": {
+      "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+      "computedHash": "3c84efbf2a5a98ec76dc86acfc18009de9140dd1c7fd5bd168790c042ded47e9",
+      "skillPath": "plugins/dotnet-upgrade/skills/migrate-nullable-references/SKILL.md",
+      "source": "dotnet/skills",
+      "sourceType": "github"
+    },
+    "migrate-xunit-to-xunit-v3": {
+      "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+      "computedHash": "252ffdc346027b0131d8658bbc226f7f20f1511f31766aa1328642da33eb3256",
+      "skillPath": "plugins/dotnet-test-migration/skills/migrate-xunit-to-xunit-v3/SKILL.md",
+      "source": "dotnet/skills",
+      "sourceType": "github"
+    },
+    "msbuild-modernization": {
+      "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+      "computedHash": "f320a984856940cbead69dfd46e757218186ece31cac864f3b8c20c656b47fcd",
+      "skillPath": "plugins/dotnet-msbuild/skills/msbuild-modernization/SKILL.md",
+      "source": "dotnet/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

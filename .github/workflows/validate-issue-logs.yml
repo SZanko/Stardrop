@@ -14,7 +14,7 @@ jobs:
     if: contains(github.event.issue.labels.*.name, 'bug')
     steps:
       - name: Apply or clear the needs log label and comment
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9.0.0
         with:
           script: |
             const NEEDS_LOG_LABEL = "needs log";

@@ -5,7 +5,7 @@ name: Build
 
 on:
   push:
-    branches: [ "stable" ]
+    branches: [ "stable", "development" ]
   pull_request:
     types:
       - opened
@@ -15,20 +15,53 @@ on:
   workflow_call:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 env:
-  WORKING_DIRECTORY: "Stardrop"
+  APP_PROJECT: "Stardrop/Stardrop.csproj"
+  TEST_PROJECT: "Stardrop.Tests/Stardrop.Tests.csproj"
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6.1.0
+      with:
+        dotnet-version: 8.0.x
+    - name: Restore
+      run: dotnet restore "$TEST_PROJECT"
+    - name: Test
+      run: dotnet test "$TEST_PROJECT" --no-restore --logger "trx;LogFileName=test-results.trx" --results-directory "$GITHUB_WORKSPACE/TestResults" -p:CollectCoverage=true -p:CoverletOutput="$GITHUB_WORKSPACE/TestResults/coverage/"
+    - name: Coverage summary
+      if: always()
+      continue-on-error: true
+      run: sh .github/scripts/coverage-summary.sh TestResults/coverage/coverage.cobertura.xml TestResults/report
+    - name: Upload test results
+      if: always()
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: test-results
+        path: TestResults
+        if-no-files-found: warn
+
   build:
+    needs: test
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7.0.1
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6.1.0
       with:
         dotnet-version: 8.0.x
     - name: Restore dependencies
-      run: dotnet restore "${{ env.WORKING_DIRECTORY }}"
+      run: dotnet restore "$APP_PROJECT"
     - name: Build
-      run: dotnet build "${{ env.WORKING_DIRECTORY }}" --no-restore
+      run: dotnet build "$APP_PROJECT" --no-restore

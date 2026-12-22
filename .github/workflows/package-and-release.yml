@@ -73,9 +73,10 @@ jobs:
     needs: [ verify-build, package ]
 
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/download-artifact@v4    
+    - uses: actions/checkout@v7.0.1
+    - uses: actions/download-artifact@v8.0.2
       with:
+        pattern: release-artifacts-*
         merge-multiple: true
     - name: Retarget rolling tag
       if: ${{ inputs.is-rolling-tag }}
@@ -89,7 +90,7 @@ jobs:
       run: |
         {
           echo "body<<RELEASE_BODY_EOF"
-          echo "![Downloads](https://img.shields.io/github/downloads/Floogen/Stardrop/${{ env.TAG }}/Stardrop-linux-x64.zip?label=Linux+Downloads) ![Downloads](https://img.shields.io/github/downloads/Floogen/Stardrop/${{ env.TAG }}/Stardrop-osx-x64.zip?label=macOS+Downloads) ![Downloads](https://img.shields.io/github/downloads/Floogen/Stardrop/${{ env.TAG }}/Stardrop-win-x64.zip?label=Windows+Downloads) ![Downloads](https://img.shields.io/github/downloads/Floogen/Stardrop/${{ env.TAG }}/Stardrop-linux-arm64.zip?label=Linux+ARM+Downloads) ![Downloads](https://img.shields.io/github/downloads/Floogen/Stardrop/${{ env.TAG }}/Stardrop-osx-arm64.zip?label=macOS+ARM+Downloads) ![Downloads](https://img.shields.io/github/downloads/Floogen/Stardrop/${{ env.TAG }}/Stardrop-win-arm64.zip?label=Windows+ARM+Downloads)"
+          echo "![Downloads](https://img.shields.io/github/downloads/Floogen/Stardrop/${TAG}/Stardrop-linux-x64.zip?label=Linux+Downloads) ![Downloads](https://img.shields.io/github/downloads/Floogen/Stardrop/${TAG}/Stardrop-osx-x64.zip?label=macOS+Downloads) ![Downloads](https://img.shields.io/github/downloads/Floogen/Stardrop/${TAG}/Stardrop-win-x64.zip?label=Windows+Downloads) ![Downloads](https://img.shields.io/github/downloads/Floogen/Stardrop/${TAG}/Stardrop-linux-arm64.zip?label=Linux+ARM+Downloads) ![Downloads](https://img.shields.io/github/downloads/Floogen/Stardrop/${TAG}/Stardrop-osx-arm64.zip?label=macOS+ARM+Downloads) ![Downloads](https://img.shields.io/github/downloads/Floogen/Stardrop/${TAG}/Stardrop-win-arm64.zip?label=Windows+ARM+Downloads)"
           echo ""
           echo "Documentation can be [found here](https://floogen.gitbook.io/stardrop/)."
           echo ""
@@ -100,7 +101,7 @@ jobs:
           echo "RELEASE_BODY_EOF"
         } >> "$GITHUB_OUTPUT"
     - name: Release
-      uses: softprops/action-gh-release@v2
+      uses: softprops/action-gh-release@v3.1.0
       with:
         tag_name: ${{ env.TAG }}
         prerelease: ${{ inputs.is-prerelease }}
@@ -122,9 +123,10 @@ jobs:
       if: ${{ inputs.is-rolling-tag }}
       env:
         GH_TOKEN: ${{ github.token }}
+        IS_PRERELEASE: ${{ inputs.is-prerelease }}
       run: |
         gh release edit "${TAG}" --repo "${GITHUB_REPOSITORY}" --draft=true
-        gh release edit "${TAG}" --repo "${GITHUB_REPOSITORY}" --draft=false --prerelease=${{ inputs.is-prerelease }}
+        gh release edit "${TAG}" --repo "${GITHUB_REPOSITORY}" --draft=false --prerelease="${IS_PRERELEASE}"
   upload-to-nexusmods:
     if: ${{ inputs.is-prerelease != 'true' }}
     needs: [ verify-build, package, release ]

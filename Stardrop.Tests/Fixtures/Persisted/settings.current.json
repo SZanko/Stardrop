@@ -1,0 +1,33 @@
+{
+  "Theme": "Dark",
+  "Language": "de",
+  "ModGroupingMethod": 1,
+  "Version": "1.10.4",
+  "LastSelectedProfileName": "Fixture Profile",
+  "SMAPIFolderPath": "/fixture/game",
+  "ModFolderPath": "/fixture/game/Mods",
+  "ModInstallPath": "/fixture/install",
+  "CollectionInstallPath": "/fixture/collections",
+  "IgnoreHiddenFolders": false,
+  "EnableProfileSpecificModConfigs": true,
+  "ShouldWriteToModConfigs": true,
+  "EnableModsOnAdd": true,
+  "AlwaysAskToDelete": false,
+  "ShouldAutomaticallySaveProfileChanges": false,
+  "ShowModThumbnails": true,
+  "PreferredNexusServer": 2,
+  "IsAskingBeforeAcceptingNXM": false,
+  "AlwaysAskForCollectionInstallTarget": false,
+  "UseNXMLinks": false,
+  "CollectionsSkipSMAPIUpdateCheck": false,
+  "GameDetails": {
+    "GameVersion": "1.6.15",
+    "SmapiVersion": "4.1.10",
+    "System": 1
+  },
+  "NexusDetails": {
+    "Username": "fixture-user",
+    "IsPremium": false,
+    "Key": "AQID"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "Theme": "Stardrop",
+  "Language": "en",
+  "ModGroupingMethod": 2,
+  "Version": "1.10.0",
+  "LastSelectedProfileName": "Default",
+  "SMAPIFolderPath": "/fixture/game",
+  "ModFolderPath": "/fixture/game/Mods",
+  "ModInstallPath": "/fixture/install",
+  "CollectionInstallPath": "/fixture/collections",
+  "IgnoreHiddenFolders": true,
+  "EnableProfileSpecificModConfigs": false,
+  "ShouldWriteToModConfigs": false,
+  "EnableModsOnAdd": false,
+  "AlwaysAskToDelete": true,
+  "ShouldAutomaticallySaveProfileChanges": true,
+  "ShowModThumbnails": true,
+  "PreferredNexusServer": 7,
+  "IsAskingBeforeAcceptingNXM": true,
+  "UseNXMLinks": false,
+  "CollectionsSkipSMAPIUpdateCheck": true,
+  "GameDetails": {
+    "GameVersion": "1.6.15",
+    "SmapiVersion": "4.1.10",
+    "System": 2
+  },
+  "NexusDetails": {
+    "Username": "fixture-user",
+    "IsPremium": false,
+    "Key": "AQID"
+  }
+}

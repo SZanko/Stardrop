@@ -30,7 +30,14 @@ namespace Stardrop.Utilities.Internal
             {
                 // Attempt to parse out illegal JSON characters, as System.Text.Json does not have any native handling (unlike Newtonsoft.Json)
                 manifestText = manifestText.Replace("\r", String.Empty).Replace("\n", String.Empty);
-                return JsonSerializer.Deserialize<Manifest>(manifestText, new JsonSerializerOptions() { AllowTrailingCommas = true, ReadCommentHandling = JsonCommentHandling.Skip, PropertyNameCaseInsensitive = true });
+                try
+                {
+                    return JsonSerializer.Deserialize<Manifest>(manifestText, new JsonSerializerOptions() { AllowTrailingCommas = true, ReadCommentHandling = JsonCommentHandling.Skip, PropertyNameCaseInsensitive = true });
+                }
+                catch (JsonException)
+                {
+                    return null;
+                }
             }
         }
     }

@@ -1,0 +1,13 @@
+{
+  "Name": "Fixture Legacy",
+  "IsProtected": true,
+  "EnabledModIds": [
+    "Fixture.ModA",
+    "Fixture.ModB"
+  ],
+  "PreservedModConfigs": {
+    "Fixture.ModA": {
+      "Enabled": true
+    }
+  }
+}

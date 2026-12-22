@@ -1,0 +1,27 @@
+{
+  "ModData": [
+    {
+      "UniqueId": "Fixture.ModA",
+      "Version": "1.0.0",
+      "Name": "Fixture Mod A",
+      "Author": "Fixture Author",
+      "ModPageUri": "https://www.nexusmods.com/stardewvalley/mods/1"
+    },
+    {
+      "UniqueId": "Fixture.ModB",
+      "Version": "2.1.0",
+      "Name": "Fixture Mod B",
+      "Author": "Fixture Author",
+      "ModPageUri": "https://www.nexusmods.com/stardewvalley/mods/1"
+    }
+  ],
+  "Name": "Fixture Export",
+  "IsProtected": false,
+  "SourceId": null,
+  "EnabledModIds": [
+    "Fixture.ModA",
+    "Fixture.ModB"
+  ],
+  "PreservedModConfigs": {},
+  "Notes": []
+}

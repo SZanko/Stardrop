@@ -1,0 +1,23 @@
+{
+  "Name": "Fixture Profile",
+  "IsProtected": false,
+  "SourceId": "stardewvalley-fixture",
+  "EnabledModIds": [
+    "Fixture.ModA",
+    {
+      "UniqueId": "Fixture.ModB",
+      "SourceId": "stardewvalley-fixture"
+    }
+  ],
+  "PreservedModConfigs": {
+    "Fixture.ModA": {
+      "Enabled": true
+    }
+  },
+  "Notes": [
+    {
+      "UniqueId": "Fixture.ModA",
+      "Note": "fixture note"
+    }
+  ]
+}

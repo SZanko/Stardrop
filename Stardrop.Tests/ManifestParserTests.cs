@@ -7,7 +7,6 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Text;
-using System.Text.Json;
 using System.Threading.Tasks;
 using Xunit;
 
@@ -15,8 +14,8 @@ namespace Stardrop.Tests
 {
     /// <summary>
     /// Characterisation of <see cref="ManifestParser"/>. Pure and parallel: no app statics are touched.
-    /// Quirks: an unparseable manifest escapes as <see cref="JsonException"/> from the fallback (pinned, FIX-01);
-    /// a raw newline inside a string value is only parsed because the fallback strips newlines.
+    /// Quirks: a raw newline inside a string value is only parsed because the fallback strips newlines;
+    /// an unparseable manifest returns null (FIX-01, previously a JsonException escaped from the fallback).
     /// </summary>
     [Trait(Traits.Category, Traits.Unit)]
     public class ManifestParserTests
@@ -147,10 +146,10 @@ namespace Stardrop.Tests
 
         [Theory]
         [MemberData(nameof(UnparseableManifests))]
-        public void GetData_UnparseableEvenAfterNewlineStripping_PinnedThrowsJsonException(string text)
+        public void GetData_UnparseableEvenAfterNewlineStripping_ReturnsNull(string text)
         {
-            // PIN: current behaviour, see FIX-01. Flipped in the fix commit.
-            Assert.Throws<JsonException>(() => ManifestParser.GetData(text));
+            // FIX-01: fixed in this commit; previously threw JsonException out of the fallback.
+            Assert.Null(ManifestParser.GetData(text));
         }
 
         // --- GetDataAsync over a zip entry ---
@@ -181,10 +180,10 @@ namespace Stardrop.Tests
         }
 
         [Fact]
-        public async Task GetDataAsync_ZipEntryUnparseable_PinnedThrowsJsonException()
+        public async Task GetDataAsync_ZipEntryUnparseable_ReturnsNull()
         {
-            // PIN: current behaviour, see FIX-01. Flipped in the fix commit.
-            await Assert.ThrowsAsync<JsonException>(() => ParseZipEntryAsync(Encoding.UTF8.GetBytes("nope")));
+            // FIX-01: fixed in this commit; previously threw JsonException out of the fallback.
+            Assert.Null(await ParseZipEntryAsync(Encoding.UTF8.GetBytes("nope")));
         }
 
         /// <summary>Builds an in-memory zip holding one manifest entry and runs it through GetDataAsync.</summary>
